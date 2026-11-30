@@ -1,0 +1,61 @@
+---
+import { partnerHostnames } from '../lib/partners';
+
+function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+const websiteId = String(import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '').trim();
+const scriptUrl = String(import.meta.env.PUBLIC_UMAMI_SCRIPT_URL ?? '').trim();
+const domains =
+  String(import.meta.env.PUBLIC_UMAMI_DOMAINS ?? '').trim() ||
+  'lotandlounge.com,www.lotandlounge.com';
+const enabled = Boolean(websiteId && isHttpsUrl(scriptUrl));
+const partnerHosts = partnerHostnames();
+---
+{enabled && (
+  <>
+    <script
+      is:inline
+      defer
+      src={scriptUrl}
+      data-website-id={websiteId}
+      data-domains={domains}
+      data-exclude-search="true"
+      data-do-not-track="true"
+    ></script>
+    <script is:inline define:vars={{ partnerHosts }}>
+      document.addEventListener(
+        'click',
+        function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+          var link = target.closest('a');
+          if (!link || link.hasAttribute('data-umami-event')) return;
+          if (typeof umami === 'undefined' || typeof umami.track !== 'function') return;
+          var rel = (link.getAttribute('rel') || '').toLowerCase().split(/\s+/);
+          var host = '';
+          try {
+            host = new URL(link.href, location.href).hostname.replace(/^www\./i, '').toLowerCase();
+          } catch (err) {
+            return;
+          }
+          if (!host || host === location.hostname.replace(/^www\./i, '').toLowerCase()) return;
+          var sponsored = rel.indexOf('sponsored') !== -1;
+          var partner =
+            Array.isArray(partnerHosts) &&
+            partnerHosts.some(function (domain) {
+              return host === domain || host.slice(-(domain.length + 1)) === '.' + domain;
+            });
+          if (!sponsored && !partner) return;
+          umami.track('affiliate-click', { host: host.slice(0, 50) });
+        },
+        true
+      );
+    </script>
+  </>
+)}

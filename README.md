@@ -19,6 +19,15 @@ npm run build    # outputs dist/
 - `src/pages/`: home, airport template (`airports/[slug].astro`), about, privacy, affiliate disclosure, `sitemap.xml`, `robots.txt`
 - `.github/workflows/deploy.yml`: builds and deploys to GitHub Pages on every push to `main`
 
+
+## Analytics
+
+The site can load [Umami](https://umami.is/) for cookieless pageviews and outbound partner-click events. Nothing is hardcoded: analytics stays disabled unless both `PUBLIC_UMAMI_WEBSITE_ID` and `PUBLIC_UMAMI_SCRIPT_URL` are set at build time (see `.env.example`).
+
+For a production deploy, add those names as GitHub Actions repository variables. The workflow passes them through to `npm run build`. You can also set optional `PUBLIC_UMAMI_DOMAINS` (comma-separated hostnames). After Umami is live, create a read-only share URL in the website settings so the dashboard can be viewed without an admin login.
+
+Do not commit a filled `.env`. Website IDs and script URLs appear in the public HTML once enabled, but they still should not be stored in the repo.
+
 ## Custom domain later
 
 Set `SITE_URL` (e.g. `https://lotandlounge.com`) and `BASE_PATH` (`/`) in `.github/workflows/deploy.yml`, add `public/CNAME` with the domain, and configure the domain under Settings → Pages.

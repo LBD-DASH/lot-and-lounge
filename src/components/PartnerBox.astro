@@ -1,5 +1,5 @@
 ---
-import { getPartner, PARTNER_REL } from '../lib/partners';
+import { getPartner, PARTNER_REL, umamiEventAttrs } from '../lib/partners';
 import { withBase } from '../lib/url';
 import Icon from './Icon.astro';
 import FeaturedApp from './FeaturedApp.astro';
@@ -26,7 +26,7 @@ const anyAffiliate = list.some((p) => p.affiliate);
           <span class="p-ico" aria-hidden="true"><Icon name={p.kind === 'lounge' ? 'lounge' : p.key === 'parksleepfly' ? 'bed' : 'car'} size={20} /></span>
           <span>
             <span class="p-kind">{p.kind === 'lounge' ? 'Lounge access' : 'Parking'}</span><br />
-            <a href={p.url} rel={PARTNER_REL} target="_blank">{p.name}</a>
+            <a href={p.url} rel={PARTNER_REL} target="_blank" {...umamiEventAttrs(p.key, { airport })}>{p.name}</a>
             <span class="p-blurb">{p.blurb}</span>
           </span>
           <span class="p-go" aria-hidden="true"><Icon name="link" size={18} /></span>
