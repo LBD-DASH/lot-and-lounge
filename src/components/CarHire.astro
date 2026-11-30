@@ -1,5 +1,5 @@
 ---
-import { getPartner, PARTNER_REL } from '../lib/partners';
+import { getPartner, PARTNER_REL, umamiEventAttrs } from '../lib/partners';
 import { withBase } from '../lib/url';
 import Icon from './Icon.astro';
 interface Props { airport: string; airportName: string; city: string }
@@ -18,5 +18,5 @@ const p = getPartner('discover-cars');
         : <>We have no affiliate relationship with this site today. <a href={withBase('affiliate-disclosure/')}>Disclosure</a>.</>}
     </p>
   </div>
-  <a class="btn btn-amber ch-cta" href={p.url} rel={PARTNER_REL} target="_blank">Compare car hire on {p.name} <Icon name="arrow" size={18} /></a>
+  <a class="btn btn-amber ch-cta" href={p.url} rel={PARTNER_REL} target="_blank" {...umamiEventAttrs(p.key, { airport })}>Compare car hire on {p.name} <Icon name="arrow" size={18} /></a>
 </section>

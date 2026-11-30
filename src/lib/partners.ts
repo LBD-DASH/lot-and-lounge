@@ -27,3 +27,46 @@ export function getPartner(key: string): Partner {
 export function allPartners(): Partner[] {
   return Object.keys(partners).filter((k) => !k.startsWith('_')).map(getPartner);
 }
+
+const GENERIC_EVENT_HOSTS = new Set([
+  'play.google.com',
+  'apps.apple.com',
+  'itunes.apple.com',
+]);
+
+function hostnameOf(value: string): string | null {
+  try {
+    const host = new URL(value).hostname.replace(/^www\./, '').toLowerCase();
+    return host || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Registrable hostnames from partners.json, excluding generic app stores. Used by the outbound click listener. */
+export function partnerHostnames(): string[] {
+  const hosts = new Set<string>();
+  for (const [key, raw] of Object.entries(partners as Record<string, any>)) {
+    if (key.startsWith('_') || !raw || typeof raw !== 'object') continue;
+    for (const field of ['url', 'affiliateUrl', 'playUrl', 'demoUrl']) {
+      const value = typeof raw[field] === 'string' ? raw[field].trim() : '';
+      if (!value) continue;
+      const host = hostnameOf(value);
+      if (host && !GENERIC_EVENT_HOSTS.has(host)) hosts.add(host);
+    }
+  }
+  return [...hosts].sort();
+}
+
+/** Attributes for Umami CSS-style event tracking on partner links. */
+export function umamiEventAttrs(partnerKey: string, extra: Record<string, string> = {}): Record<string, string> {
+  const attrs: Record<string, string> = {
+    'data-umami-event': 'affiliate-click',
+    'data-umami-event-partner': partnerKey.slice(0, 50),
+  };
+  for (const [name, value] of Object.entries(extra)) {
+    const cleaned = value.trim().slice(0, 50);
+    if (cleaned) attrs[`data-umami-event-${name}`] = cleaned;
+  }
+  return attrs;
+}
