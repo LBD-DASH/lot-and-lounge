@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long-Term Parking (garage and surface lot, AirTrain to all terminals)"
   price: "$27/day"
   sourceUrl: "https://www.flysfo.com/passengers/parking/long-term"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "SFO: Parking at SFO"
     url: "https://www.flysfo.com/passengers/parking"

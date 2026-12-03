@@ -2,21 +2,37 @@
 import { getPartner, PARTNER_REL, umamiEventAttrs } from '../lib/partners';
 import { withBase } from '../lib/url';
 import Icon from './Icon.astro';
-interface Props { airport: string; airportName: string; city: string }
-const { airport, airportName, city } = Astro.props;
-const p = getPartner('discover-cars');
+interface Props {
+  airport: string;
+  airportName: string;
+  city: string;
+  heading?: string;
+  body?: string;
+  /** Analytics label when this block is not tied to one IATA code. */
+  page?: string;
+}
+const { airport, airportName, city, heading, body, page } = Astro.props;
+const discover = getPartner('discover-cars');
+const carla = getPartner('carla-car-rental');
+const title = heading ?? `Car hire at ${airport}`;
+const copy = body ?? `Not parking at all? Compare car hire from major suppliers at ${airportName} for your trip in ${city}. Check the fuel policy, insurance excess and deposit before you book.`;
+const track = /^[A-Za-z]{3}$/.test(airport) ? { airport } : page ? { page } : airport ? { airport } : {};
+const anyAffiliate = discover.affiliate || carla.affiliate;
 ---
 <section class="carhire" aria-labelledby="carhire-h">
   <span class="ch-ico" aria-hidden="true"><Icon name="car" size={26} /></span>
   <div class="ch-copy">
     <span class="ch-kind">Car hire</span>
-    <h2 id="carhire-h">Car hire at {airport}</h2>
-    <p>Not parking at all? Compare car hire from major suppliers at {airportName} for your trip in {city}. Check the fuel policy, insurance excess and deposit before you book.</p>
+    <h2 id="carhire-h">{title}</h2>
+    <p>{copy}</p>
     <p class="ch-note">
-      {p.affiliate
-        ? <>Affiliate link: we may earn a commission if you book, at no extra cost to you. <a href={withBase('affiliate-disclosure/')}>How we make money</a>.</>
-        : <>We have no affiliate relationship with this site today. <a href={withBase('affiliate-disclosure/')}>Disclosure</a>.</>}
+      {anyAffiliate
+        ? <>Affiliate links: we may earn a commission if you book, at no extra cost to you. <a href={withBase('affiliate-disclosure/')}>How we make money</a>.</>
+        : <>We have no affiliate relationship with these sites today. <a href={withBase('affiliate-disclosure/')}>Disclosure</a>.</>}
     </p>
   </div>
-  <a class="btn btn-amber ch-cta" href={p.url} rel={PARTNER_REL} target="_blank" {...umamiEventAttrs(p.key, { airport })}>Compare car hire on {p.name} <Icon name="arrow" size={18} /></a>
+  <div class="ch-actions">
+    <a class="btn btn-amber ch-cta" href={discover.url} rel={PARTNER_REL} target="_blank" {...umamiEventAttrs(discover.key, track)}>Compare car hire on {discover.name} <Icon name="arrow" size={18} /></a>
+    <a class="btn btn-ghost ch-cta" href={carla.url} rel={PARTNER_REL} target="_blank" {...umamiEventAttrs(carla.key, track)}>Carla Car Rental, book now pay later <Icon name="arrow" size={18} /></a>
+  </div>
 </section>

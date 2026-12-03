@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Online booking (weekly; outdoor P60/P65 are online only)"
   price: "from CHF 94/week"
   sourceUrl: "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/parking-for-passengers"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Zurich Airport: parking for passengers (on-site fees)"
     url: "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/parking-for-passengers"

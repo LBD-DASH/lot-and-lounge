@@ -4,6 +4,7 @@ description: "Holiday Blue is €20 a day (€140 a week) and Express Red €25 
 keyword: "Dublin airport Holiday Blue vs Express Red"
 topic: Parking
 airports: [dub]
+partners: [parking-access]
 answer: "Holiday Blue is the cheaper Dublin Airport long-term car park at €20 a day without booking, or €140 a week. Express Red costs €25 a day (€175 a week) for a quicker shuttle: about 5 minutes, every 10 minutes, against about 15 minutes, every 15 minutes, from Holiday Blue."
 lastUpdated: 2026-11-22
 lastChecked: "20 Nov 2026"

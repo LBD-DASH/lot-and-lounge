@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Lot (free 24-hour shuttle, taxes and fees included)"
   price: "$18/day"
   sourceUrl: "https://www.phl.org/parking/garages/economy-parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "PHL: Lots and Garages"
     url: "https://www.phl.org/parking/garages"

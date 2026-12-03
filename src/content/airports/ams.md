@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "P3 Long Term Unsheltered, no booking (7 days: €100 for 48 h + 5 × €16)"
   price: "€180/week"
   sourceUrl: "https://www.schiphol.nl/en/parking/parking-rates-without-a-reservation/"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Schiphol: parking rates without a reservation"
     url: "https://www.schiphol.nl/en/parking/parking-rates-without-a-reservation/"

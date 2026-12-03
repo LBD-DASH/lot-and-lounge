@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Pikes Peak shuttle lot"
   price: "$10/day"
   sourceUrl: "https://www.flydenver.com/parking-and-transportation/parking-lots/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "DEN official parking lots, rates and FAQs (including the Parking Fee Estimator)"
     url: "https://www.flydenver.com/parking-and-transportation/parking-lots/"

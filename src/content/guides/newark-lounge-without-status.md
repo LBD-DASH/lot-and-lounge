@@ -4,6 +4,7 @@ description: "No status? At Newark, United sells $59 one-time United Club passes
 keyword: "Newark airport lounge without status"
 topic: Lounges
 airports: [ewr]
+partners: [discover-cars]
 answer: "Your best bet without status is a United Club one-time pass: $59 per person on the United app, valid with a same-day United, Star Alliance or partner boarding pass, within 3 hours of departure and only if there is space. The airport also says the Lufthansa lounge in Terminal B sells access subject to availability. Priority Pass lists no lounges at EWR."
 lastUpdated: 2026-11-22
 lastChecked: "22 Nov 2026"

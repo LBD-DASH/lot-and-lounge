@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$22 per 24 hours"
   sourceUrl: "https://www.tampaairport.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

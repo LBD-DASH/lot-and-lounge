@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Parking Garage (free shuttle to all terminals)"
   price: "$37/day"
   sourceUrl: "https://www.massport.com/logan-airport/getting-to-logan/parking/economy-parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Massport: Parking at Boston Logan"
     url: "https://www.massport.com/logan-airport/getting-to-logan/parking"

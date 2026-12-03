@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "£49.99"
   sourceUrl: "https://www.stanstedairport.com/parking/"
 partners:
+  - parking-access
   - priority-pass
   - lounge-pass
 sources:

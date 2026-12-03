@@ -6,6 +6,7 @@ import GuideCard from '../../components/GuideCard.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
 import PartnerBox from '../../components/PartnerBox.astro';
 import CarHire from '../../components/CarHire.astro';
+import ParkingCta from '../../components/ParkingCta.astro';
 import { absUrl, withBase, SITE_NAME } from '../../lib/url';
 import { getPartner } from '../../lib/partners';
 import { TOPIC_ICON, topicSlug, readMins, sortGuides } from '../../lib/guides';
@@ -30,7 +31,8 @@ const airports = (await Promise.all(d.airports.map((id) => getEntry('airports', 
 
 // Same partner components as airport pages. Car hire is its own block; the partner box is for the rest.
 const guidePartners = d.partners.map((key) => getPartner(key));
-const boxKeys = guidePartners.filter((p) => p.kind !== 'carhire' && p.kind !== 'app').map((p) => p.key);
+const boxKeys = guidePartners.filter((p) => p.kind !== 'carhire' && p.kind !== 'app' && p.key !== 'parking-access').map((p) => p.key);
+const showParking = d.partners.includes('parking-access');
 const showCarHire = guidePartners.some((p) => p.key === 'discover-cars');
 const soleAirport = airports.length === 1 ? airports[0] : null;
 
@@ -125,6 +127,7 @@ const jsonLd = [
 
         <div class="prose"><Content /></div>
 
+        {showParking && soleAirport && <ParkingCta iata={soleAirport.data.iata} airportName={soleAirport.data.airportName} />}
         {boxKeys.length > 0 && <PartnerBox keys={boxKeys} airport={soleAirport ? soleAirport.data.iata : 'these airports'} />}
         {showCarHire && soleAirport && (
           <CarHire airport={soleAirport.data.iata} airportName={soleAirport.data.airportName} city={soleAirport.data.city} />

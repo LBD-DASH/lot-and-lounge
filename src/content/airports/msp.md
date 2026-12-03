@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Quick Ride Ramp (free 24/7 shuttle to both terminals)"
   price: "$19/day"
   sourceUrl: "https://www.mspairport.com/parking/quick-ride-ramp"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "MSP Airport: Parking"
     url: "https://www.mspairport.com/parking"

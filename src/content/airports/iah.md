@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "ecopark uncovered (free shuttle to all terminals; Houston Airports' published figures range from $9 to $10)"
   price: "$9 to $10/day"
   sourceUrl: "https://www.fly2houston.com/iah/related-content/how-to-park/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Houston Airports: IAH Parking"
     url: "https://www.fly2houston.com/iah/parking"

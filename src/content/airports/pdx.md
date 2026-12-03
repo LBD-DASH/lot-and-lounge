@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$15 per day (7th day free)"
   sourceUrl: "https://www.flypdx.com/Parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

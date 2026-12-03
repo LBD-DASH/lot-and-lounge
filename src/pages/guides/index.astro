@@ -5,6 +5,7 @@ import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
+import CarHire from '../../components/CarHire.astro';
 import { absUrl, withBase, SITE_NAME } from '../../lib/url';
 import { TOPIC_ORDER, TOPIC_ICON, topicSlug, sortGuides } from '../../lib/guides';
 
@@ -49,6 +50,14 @@ const jsonLd = [
         <ul class="gcards">{g.items.map((guide) => <GuideCard guide={guide} />)}</ul>
       </section>
     ))}
+    <CarHire
+      airport=""
+      airportName=""
+      city=""
+      page="guides"
+      heading="Hiring a car instead?"
+      body="These guides quote official parking and lounge prices. If you are hiring a car, compare suppliers or book now and pay later."
+    />
     <ChecklistCta />
   </div>
 </Base>

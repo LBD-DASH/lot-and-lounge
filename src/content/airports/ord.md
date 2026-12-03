@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Lots G and H"
   price: "$16/day"
   sourceUrl: "https://www.flychicago.com/ohare/tofrom/parking/pages/economy.aspx"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "O'Hare official Economy parking (flychicago.com)"
     url: "https://www.flychicago.com/ohare/tofrom/parking/pages/economy.aspx"

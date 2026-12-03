@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long Term Parking (Lots A and B, shuttle, all-inclusive)"
   price: "$11/day"
   sourceUrl: "https://bwiairport.com/to-from-bwi/parking/long-term-parking/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "BWI: Parking"
     url: "https://bwiairport.com/to-from-bwi/parking/"

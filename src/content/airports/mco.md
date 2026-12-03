@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy lots (North Park Place, South Park Place, West Park)"
   price: "$14/day"
   sourceUrl: "https://www.flymco.com/parking-reservations/south-park-place-economy-lot/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "MCO official parking information"
     url: "https://flymco.com/parking-information/"

@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$14 per day"
   sourceUrl: "https://www.abiaparking.com/"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long-term parking, Zone A or Zone D (7–24 hours)"
   price: "฿140/day"
   sourceUrl: "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/All_parking_zones_at_Suvarnabhumi_Airport?lang=en"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Suvarnabhumi Airport: all parking zones and parking rates"
     url: "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/All_parking_zones_at_Suvarnabhumi_Airport?lang=en"

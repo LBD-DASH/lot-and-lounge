@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Budget P19, online booking only (minimum 4 days)"
   price: "from 499 DKK/week"
   sourceUrl: "https://www.cph.dk/en/parking-transport/prices-products"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Copenhagen Airport: parking prices and products"
     url: "https://www.cph.dk/en/parking-transport/prices-products"

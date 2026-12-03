@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long-Term Economy (free 24-hour shuttle)"
   price: "$14/day"
   sourceUrl: "https://slcairport.com/parking-and-transportation/parking/economy-parking/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "SLC: Parking"
     url: "https://slcairport.com/parking-transportation/parking/"

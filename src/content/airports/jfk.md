@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long-Term Lot, pre-booked at least 3 hours ahead"
   price: "from $35/day"
   sourceUrl: "https://www.jfkairport.com/to-from-airport/parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "JFK official parking (Port Authority of NY & NJ)"
     url: "https://www.jfkairport.com/to-from-airport/parking"

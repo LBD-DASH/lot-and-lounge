@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Prepaid Economy Parking (reservation only, book at least 3 hours ahead)"
   price: "$40/day"
   sourceUrl: "https://www.laguardiaairport.com/transportation/airport-parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Port Authority: LaGuardia Airport Parking"
     url: "https://www.laguardiaairport.com/transportation/airport-parking"

@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$12 maximum daily rate"
   sourceUrl: "https://flymsy.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import CarHire from '../components/CarHire.astro';
 import { withBase, absUrl } from '../lib/url';
 
 const pdf = withBase('downloads/airport-day-packing-checklist.pdf');
@@ -71,6 +72,14 @@ const jsonLd = [
           Print it, or save it to your phone for the day you fly. <a href={withBase('privacy/')}>Privacy policy</a>.
         </p>
       </div>
+      <CarHire
+        airport=""
+        airportName=""
+        city=""
+        page="checklist"
+        heading="Hiring a car instead of parking yours?"
+        body="The checklist covers a car you already have. If you are hiring one at the other end, compare suppliers or book now and pay later."
+      />
     </div>
   </section>
 

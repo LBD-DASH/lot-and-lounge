@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$11 per 24 hours"
   sourceUrl: "https://www.flystl.com/parking-transportation/lot-d-parking/"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

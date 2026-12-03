@@ -9,6 +9,8 @@ export type Partner = {
   blurb: string;
   /** True only when `affiliateUrl` has been filled in in partners.json. */
   affiliate: boolean;
+  /** False when the tracked URL needs an airport code and none was passed. Do not render `url` in that case. */
+  linkable: boolean;
   /** Optional store/demo links (app partners only). */
   playUrl?: string;
   demoUrl?: string;
@@ -17,15 +19,36 @@ export type Partner = {
 /** Every partner link on the site carries these rel values, affiliate or not. */
 export const PARTNER_REL = 'sponsored nofollow noopener';
 
-export function getPartner(key: string): Partner {
+const IATA_TOKEN = '{iata}';
+
+export function getPartner(key: string, iata?: string): Partner {
   const p = (partners as Record<string, any>)[key];
   if (!p || key.startsWith('_')) throw new Error(`Unknown partner key "${key}". Add it to src/data/partners.json first.`);
   const affiliateUrl = typeof p.affiliateUrl === 'string' ? p.affiliateUrl.trim() : '';
-  return { key, name: p.name, kind: p.kind, blurb: p.blurb, url: affiliateUrl || p.url, affiliate: affiliateUrl !== '', ...(p.playUrl ? { playUrl: p.playUrl } : {}), ...(p.demoUrl ? { demoUrl: p.demoUrl } : {}) };
+  const plain = typeof p.url === 'string' ? p.url.trim() : '';
+  const code = typeof iata === 'string' ? iata.trim().toLowerCase() : '';
+  const templated = affiliateUrl.includes(IATA_TOKEN);
+  const codeOk = /^[a-z]{3}$/.test(code);
+  let url = plain;
+  let linkable = true;
+  if (templated && codeOk) url = affiliateUrl.replaceAll(IATA_TOKEN, code);
+  else if (templated) linkable = false;
+  else if (affiliateUrl) url = affiliateUrl;
+  return {
+    key,
+    name: p.name,
+    kind: p.kind,
+    blurb: p.blurb,
+    url,
+    affiliate: affiliateUrl !== '',
+    linkable,
+    ...(p.playUrl ? { playUrl: p.playUrl } : {}),
+    ...(p.demoUrl ? { demoUrl: p.demoUrl } : {}),
+  };
 }
 
 export function allPartners(): Partner[] {
-  return Object.keys(partners).filter((k) => !k.startsWith('_')).map(getPartner);
+  return Object.keys(partners).filter((k) => !k.startsWith('_')).map((key) => getPartner(key));
 }
 
 const GENERIC_EVENT_HOSTS = new Set([
@@ -36,7 +59,7 @@ const GENERIC_EVENT_HOSTS = new Set([
 
 function hostnameOf(value: string): string | null {
   try {
-    const host = new URL(value).hostname.replace(/^www\./, '').toLowerCase();
+    const host = new URL(value.replaceAll('{iata}', 'iata')).hostname.replace(/^www\./, '').toLowerCase();
     return host || null;
   } catch {
     return null;

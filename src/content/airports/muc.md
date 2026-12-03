@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Parking, standard rate (P41, P43, P44, P50, P90; €107 for 7 days)"
   price: "€34/day"
   sourceUrl: "https://www.munich-airport.com/_b/0000000000000041700356bb6a4769a5/2026-tarif-bersicht-parken-englisch.pdf"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Munich Airport: parking fees 2026 (PDF, rates effective April 2026)"
     url: "https://www.munich-airport.com/_b/0000000000000041700356bb6a4769a5/2026-tarif-bersicht-parken-englisch.pdf"

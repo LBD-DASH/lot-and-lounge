@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "East Economy Lot (uncovered) or 24th Street Station, PHX Sky Train to Terminals 3 and 4"
   price: "$16/day"
   sourceUrl: "https://www.skyharbor.com/parking/parking-rates-directions/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Phoenix Sky Harbor: Parking"
     url: "https://www.skyharbor.com/parking/"

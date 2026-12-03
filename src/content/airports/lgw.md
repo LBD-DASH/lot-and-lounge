@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long Stay, roll-up (first 24 hours; then £32 per day)"
   price: "£38 first day"
   sourceUrl: "https://www.gatwickairport.com/parking/roll-up-car-park-prices.html"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "London Gatwick: roll-up car park prices"
     url: "https://www.gatwickairport.com/parking/roll-up-car-park-prices.html"

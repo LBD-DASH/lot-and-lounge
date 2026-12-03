@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long-term parking (T1 and T2, including the T1 Parking Tower) or reserved parking"
   price: "₩9,000/day"
   sourceUrl: "https://www.airport.kr/ap_en/1497/subview.do"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Incheon Airport: parking fees"
     url: "https://www.airport.kr/ap_en/1497/subview.do"

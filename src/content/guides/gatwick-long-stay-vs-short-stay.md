@@ -4,6 +4,7 @@ description: "Gatwick Long Stay is £230 for a roll-up week, against £490 in Sh
 keyword: "Gatwick long stay vs short stay parking"
 topic: Parking
 airports: [lgw]
+partners: [parking-access]
 answer: "For anything over a day, Long Stay wins: £38 for the first 24 hours, then £32 a day, so £230 for a roll-up week against £490 in Short Stay. Short Stay is for quick visits and pick-ups. Gatwick says every car park is cheaper booked in advance."
 lastUpdated: 2026-11-22
 lastChecked: "20 Nov 2026"

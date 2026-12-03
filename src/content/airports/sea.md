@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "General Parking, airport garage (daily rate; $222 per week)"
   price: "$37/day"
   sourceUrl: "https://www.portseattle.org/sea/parking/parking-information"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "SEA official parking information and rates"
     url: "https://www.portseattle.org/sea/parking/parking-information"

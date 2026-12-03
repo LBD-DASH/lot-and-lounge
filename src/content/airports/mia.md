@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Park & Ride (daily maximum, plus $0.35 convenience fee)"
   price: "$12/day"
   sourceUrl: "https://www.miami-airport.com/airport-parking.asp"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "MIA official airport parking options and rates"
     url: "https://www.miami-airport.com/airport-parking.asp"

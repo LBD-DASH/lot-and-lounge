@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Parking Lot (free 24/7 shuttle)"
   price: "$20/day"
   sourceUrl: "https://www.flydulles.com/parking-transportation/parking-information/economy-parking-lot"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "IAD: Parking Information"
     url: "https://www.flydulles.com/parking-transportation/parking-information"

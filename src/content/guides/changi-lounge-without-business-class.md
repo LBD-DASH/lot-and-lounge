@@ -4,6 +4,7 @@ description: "Changi has three pay-per-use lounges, all open 24 hours, from S$55
 keyword: "Changi airport lounge without business class"
 topic: Lounges
 airports: [sin]
+partners: [parking-access]
 answer: "Yes, you can use a Changi lounge without a business class ticket. Changi lists three pay-per-use lounges, all open 24 hours: Plaza Premium (T1), Ambassador Transit (T2 and T3) and Blossom (T4). Adult walk-in rates start at S$55 for 3 hours. All are in the transit area, so you must have cleared immigration."
 lastUpdated: 2026-11-22
 lastChecked: "20 Nov 2026"

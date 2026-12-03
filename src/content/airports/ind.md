@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$9/day"
   sourceUrl: "https://www.ind.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long-Term garages (Palm, Hibiscus, and Cypress)"
   price: "$20/day"
   sourceUrl: "https://www.broward.org/airport/Passengers/Parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Broward County Aviation Department: FLL Parking"
     url: "https://www.broward.org/airport/Passengers/Parking"

@@ -381,8 +381,10 @@ details p{margin:0;padding:0 1.1rem 1rem;color:#33415c}
 .carhire p{margin:0 0 .6rem;max-width:40rem}
 .carhire .ch-note{font-size:var(--fs-xs);color:#9fb0c8}
 .carhire .ch-note a{color:#d7e0ee}
-.carhire .ch-cta{grid-column:1 / -1;justify-self:start;margin-bottom:.4rem}
-@media(min-width:48rem){.carhire{grid-template-columns:auto 1fr auto;align-items:center}.carhire .ch-ico{align-self:start;margin-top:.3rem}.carhire .ch-cta{grid-column:auto;justify-self:end;margin:0}}
+.carhire .ch-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.4rem}
+.carhire .ch-actions .btn{flex:1 1 14rem}
+.carhire .ch-cta{margin:0}
+@media(min-width:48rem){.carhire{grid-template-columns:auto 1fr auto;align-items:center}.carhire .ch-ico{align-self:start;margin-top:.3rem}.carhire .ch-actions{grid-column:auto;flex-direction:column;align-items:stretch;justify-self:end;margin:0;width:min(100%,18rem)}.carhire .ch-actions .btn{flex:none;width:100%}}
 /* ---------- guides ---------- */
 .g-hero .ap-top h1{max-width:44rem}
 .g-badge span{display:grid;place-items:center;height:2.6rem;color:var(--amber-500)}

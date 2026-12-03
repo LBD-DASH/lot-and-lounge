@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$29 for 8+ hours"
   sourceUrl: "https://airports.hawaii.gov/hnl/getting-to-from/parking/"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass
