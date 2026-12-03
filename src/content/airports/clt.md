@@ -58,6 +58,36 @@ faq:
     a: "CATS says the Sprinter (Route 5) between the airport and the Charlotte Transportation Center in Uptown costs $2.50 per ride."
   - q: "Which CLT lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed The Club CLT in Concourse A. It also listed Minute Suites (Concourse D and the Atrium), Gameway (Concourse E) and Be Relax Spa (Concourse A)."
+
+parkingRates:
+  sourceUrl: https://www.cltairport.com/parking/parking-options/
+  sourceLabel: CLT parking options
+  note: Each figure is the published daily maximum. No statement was found on whether tax is included.
+    Online-only products need a booking, and the price at booking may differ.
+  options:
+    - name: Long Term Lot 1
+      perDay: 14
+      note: Online booking only.
+    - name: Long Term Lot 2
+      perDay: 14
+      note: Drive-up. Credit card only.
+    - name: Daily North Lot
+      perDay: 18
+      note: Credit card only.
+    - name: Express Deck Self-Park
+      perDay: 24
+      note: Online booking only.
+    - name: Express Deck Preferred
+      perDay: 24
+      note: Online booking only.
+    - name: Daily Decks
+      perDay: 28
+      note: Online booking only.
+    - name: Hourly Deck
+      perDay: 35
+      note: Daily maximum. The first day is also listed at $8 an hour.
+    - name: Valet
+      perDay: 50
 ---
 
 ## Official CLT parking rates

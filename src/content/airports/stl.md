@@ -47,6 +47,24 @@ faq:
     a: "Yes. On 25 Nov 2026 Priority Pass listed Wingtips Lounge St. Louis in Terminal 2; STL lists Wingtips at the E Gates, at E31."
   - q: "How do I take the MetroLink to STL?"
     a: "MetroLink light rail provides service to STL with stations at Terminal 1 (exit Door 1 on the ticketing level) and Terminal 2 (exit Door 12 through the parking garage). Advance fare is required."
+
+parkingRates:
+  sourceUrl: https://www.flystl.com/parking-transportation/
+  sourceLabel: STL parking
+  note: The daily figure is the published maximum per 24 hours. Lot E is reservation-only through
+    Super Park and has no printed rate here. A Lot C uncovered reservation adds a $5 fee that is not
+    included.
+  options:
+    - name: Lot D
+      perDay: 11
+    - name: Lot C uncovered
+      perDay: 12
+    - name: Lot C covered
+      perDay: 15
+    - name: Terminal 1 Garage
+      perDay: 31
+    - name: Terminal 2 Garage
+      perDay: 33
 ---
 
 ## Official STL parking rates

@@ -44,6 +44,20 @@ faq:
     a: "Yes. SMART FAST Michigan Route 261 serves both terminals, and Detroit Air Xpress (DAX) runs to Downtown Detroit from 3:30 a.m. to 11 p.m. daily for $8 at the door or $6 in advance."
   - q: "Which DTW lounges take Priority Pass?"
     a: "On 24 Nov 2026 Priority Pass listed the Lufthansa Business Lounge in the Evans Terminal as its only lounge at DTW."
+
+parkingRates:
+  sourceUrl: https://www.metroairport.com/parking/long-term-parking
+  sourceLabel: DTW parking
+  note: The 24-hour maximum is the daily figure. The airport's week totals are before the card fee.
+  options:
+    - name: Green Lot
+      perDay: 20
+    - name: Big Blue Deck
+      perDay: 23
+    - name: McNamara Parking Garage
+      perDay: 32
+    - name: McNamara Valet
+      perDay: 51
 ---
 
 ## Official DTW parking rates

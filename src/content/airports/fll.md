@@ -36,6 +36,21 @@ faq:
     a: "Yes. Broward County Transit Route 1 serves the bus stop at the Rental Car Center at Stop G. Tri-Rail provides free shuttle buses from the terminals to the Fort Lauderdale-Hollywood International Airport Station at Dania Beach. A Brightline airport connector shuttle also operates from the terminals."
   - q: "Which FLL lounges take Priority Pass?"
     a: "On 23 Nov 2026 Priority Pass listed no traditional lounge at FLL, only a restaurant offer at Kafe Kalik in Terminal 4."
+
+parkingRates:
+  sourceUrl: https://www.broward.org/airport/Passengers/Parking
+  sourceLabel: Fort Lauderdale airport parking
+  options:
+    - name: Overflow Lot
+      perDay: 10
+      note: Flat $10 per day. Opens only at peak periods when the garages are full.
+    - name: Long-Term
+      perDay: 20
+    - name: Curbside Valet
+      perDay: 30
+      note: No proration.
+    - name: Short-Term
+      perDay: 36
 ---
 
 ## Official FLL parking rates

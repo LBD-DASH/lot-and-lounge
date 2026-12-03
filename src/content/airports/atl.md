@@ -38,6 +38,41 @@ faq:
     a: "ATL lists International Park-Ride at $30 per day and International Hourly at $70 for the first day and $100 for each additional day."
   - q: "Which lounges at ATL accept Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed The Club ATL and Poppin, both in Concourse F, plus Minute Suites (Concourses B, E and F) and several spa and restaurant experiences. Check Priority Pass before you go because its list changes."
+
+parkingRates:
+  sourceUrl: https://www.atl.com/parking/
+  sourceLabel: ATL official parking rates
+  note: Daily rates published on atl.com/parking. ATL does not say on that page whether taxes are
+    included.
+  options:
+    - name: ATL Select uncovered
+      perDay: 15
+    - name: Park-Ride
+      perDay: 15
+    - name: ATL Select covered
+      perDay: 20
+    - name: Economy
+      perDay: 20
+    - name: Daily (domestic)
+      perDay: 30
+    - name: ATL West Deck
+      perDay: 30
+    - name: International Park-Ride
+      perDay: 30
+    - name: ATL Select oversized
+      perDay: 40
+    - name: Hourly (domestic)
+      bands:
+        - through: 1
+          each: 50
+        - each: 75
+      note: $50 maximum for the first day, then $75 per additional day.
+    - name: International Hourly
+      bands:
+        - through: 1
+          each: 70
+        - each: 100
+      note: $70 maximum for the first day, then $100 per additional day.
 ---
 
 ## Official ATL parking rates

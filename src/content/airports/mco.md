@@ -52,6 +52,21 @@ faq:
     a: "MCO lists $2.00 for each destination, or $4.50 all day, for LYNX local buses that leave from Level 1 of Terminal A (spaces A38–A41). Destinations include downtown Orlando, SeaWorld and the Orange County Convention Center."
   - q: "Which MCO lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed The Club MCO at Gates 1–29 and Gates 70–99, and the Plaza Premium Lounge in Terminal C. It also listed XpresSpa in Terminal B."
+
+parkingRates:
+  sourceUrl: https://flymco.com/parking-information/
+  sourceLabel: MCO parking information
+  options:
+    - name: North, South or West Park Place Economy
+      perDay: 14
+    - name: Surface Lot Discovery
+      perDay: 20
+    - name: Garages A, B, C and Terminal Top
+      perDay: 24
+    - name: Parking Garage C, reserved
+      perDay: 32
+    - name: Valet
+      perDay: 35
 ---
 
 ## Official MCO parking rates

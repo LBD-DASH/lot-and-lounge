@@ -36,6 +36,28 @@ faq:
     a: "Only if you register it with ABM Parking (+1 718-244-4168 or parkingcustomerservice@abm.com). JFK says unregistered vehicles parked over 30 days are treated as abandoned and towed."
   - q: "Which JFK lounges are on Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed the Air France, Lufthansa Business, Turkish Airlines, Primeclass, Korean Air and VIP ONE lounges in Terminal 1, and the Air India Lounge and Virgin Atlantic Clubhouse in Terminal 4, plus Minute Suites, Gameway and spa experiences. Check Priority Pass before you go."
+
+parkingRates:
+  sourceUrl: https://www.jfkairport.com/to-from-airport/parking
+  sourceLabel: JFK official parking
+  note: Drive-up totals use the 24-hour maximum. Pre-book figures are "from" daily rates for a booking
+    at least 3 hours ahead, not a quote for your dates.
+  options:
+    - name: Long-Term Lot
+      perDay: 45
+      prebookFromPerDay: 35
+    - name: Federal Circle Station Lot
+      prebookFromPerDay: 45
+      note: Reservation only. No drive-up rate is published.
+    - name: Terminal 8 Red Lot
+      perDay: 70
+      prebookFromPerDay: 56
+    - name: Terminal 5 Yellow Lot
+      perDay: 75
+      prebookFromPerDay: 59
+    - name: Terminal 4 Blue Lot
+      perDay: 82
+      prebookFromPerDay: 66
 ---
 
 ## Official JFK parking rates by lot

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhenToLeave from '../../components/WhenToLeave.astro';
+import { airportsForTools } from '../../lib/tool-airports';
+import { absUrl, withBase } from '../../lib/url';
+
+const airports = await airportsForTools();
+const title = 'When Should I Leave for the Airport?';
+const description = 'A free leave-home time from your flight time, with each rule-of-thumb buffer labelled. Bags, parking type and drive time included. A guide, not a guarantee.';
+const path = 'tools/when-to-leave/';
+const faq = [
+  {
+    q: 'Is this the time I have to leave?',
+    a: 'No. It is a guide built from labelled rule-of-thumb buffers, not a promise that you will make the flight. Security, traffic, shuttles and airline cut-offs vary. Check your airline and the airport before you go.',
+  },
+  {
+    q: 'What is the formula?',
+    a: 'Leave home = flight time, minus a 2-hour domestic or 3-hour international arrival window, minus 30 minutes if you check a bag, minus a parking allowance (10 minutes for a garage, 15 for valet, 25 for an economy or off-airport shuttle, 5 for a drop-off), minus the drive time you enter, minus 10 minutes to leave the house.',
+  },
+  {
+    q: 'Do the 2 hours and 3 hours already include bags and parking?',
+    a: 'The 2-hour and 3-hour windows are the arrival times airlines commonly suggest. The bag, parking, drive and leaving-the-house lines are extra allowances on top of that window, so you can see each one. If your airline tells you to arrive earlier, use their time.',
+  },
+  {
+    q: 'Does this include traffic?',
+    a: 'Only the drive time you type. It does not look up live traffic, and it does not know your airport’s shuttle timetable. The result links to that airport’s parking section when you choose one.',
+  },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: title,
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description,
+    url: absUrl(path, Astro.site),
+    isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Airports', item: absUrl('', Astro.site) },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: absUrl('tools/', Astro.site) },
+      { '@type': 'ListItem', position: 3, name: 'When should I leave?', item: absUrl(path, Astro.site) },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#f5a524">Free tool · a guide, not a guarantee</span>
+      <h1>When should I leave for the airport?</h1>
+    </div>
+  </header>
+  <div class="bay-strip" aria-hidden="true"></div>
+  <section class="section">
+    <div class="wrap tool-page">
+      <p class="lede">Enter your flight time, whether it is domestic or international, bags or no bags, how you are parking, and how long the drive takes. The result shows every buffer it subtracted.</p>
+      <WhenToLeave airports={airports} />
+      <p>Parking prices are not part of this clock. <a href={withBase('tools/parking-cost-calculator/')}>The parking cost calculator</a> uses the rates published on each airport page.</p>
+      <h2>FAQ</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <noscript><p>The clock time is calculated in your browser. The buffers in the table above are the whole formula. Airport parking guides are linked from the <a href={withBase('')}>airport list</a>.</p></noscript>
+    </div>
+  </section>
+</Base>

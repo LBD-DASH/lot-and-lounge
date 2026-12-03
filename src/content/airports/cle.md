@@ -38,6 +38,15 @@ faq:
     a: "Priority Pass lists The Club CLE from 04:00 to 20:30 and Bar Symon from 04:00 to 20:00."
   - q: "Is there a public transit fare listed for CLE?"
     a: "The fetched source mentions RTA service into the city but does not list line names, station details, or fares; check with the airport or RTA."
+
+parkingRates:
+  sourceUrl: https://www.clevelandairport.com/parking-transportation
+  sourceLabel: Cleveland Airport parking and curbside valet
+  note: Only curbside valet has a daily rate in the source checked for this page. Other lots say to
+    check with the airport, so they are not priced here.
+  options:
+    - name: Curbside Valet
+      perDay: 37
 ---
 
 ## Official CLE parking rates

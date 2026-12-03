@@ -43,6 +43,18 @@ faq:
     a: "CTA lists Park & Ride at its Midway Orange Line station at $10.00 for 12 hours. It lists no multi-day rate for that lot."
   - q: "What lounges are available via Priority Pass at MDW?"
     a: "Priority Pass lists The Club MDW in the Central Market and Gameway in Concourse A."
+
+parkingRates:
+  sourceUrl: https://www.flychicago.com/midway/tofrom/parking/Pages/economy.aspx
+  sourceLabel: Midway economy parking and terminal garage
+  note: CTA Park & Ride at the Midway Orange Line station lists $10 for 12 hours and no multi-day
+    rate, so it is not priced. The Daily Lot at 55th and Kilpatrick was closed when the page was
+    checked.
+  options:
+    - name: Economy Parking
+      perDay: 15
+    - name: Terminal Garage, Daily
+      perDay: 43
 ---
 
 ## Official MDW parking rates

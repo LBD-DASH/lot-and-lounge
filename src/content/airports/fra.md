@@ -36,6 +36,61 @@ faq:
     a: "The S-Bahn lines S8 and S9 and regional trains leave from the Regional Train Station on level 0 of Terminal 1. From Terminal 3, Fraport says the SkyLine train takes about 10–15 minutes to reach it. Check RMV for the fare to your stop."
   - q: "Which Frankfurt lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed the Air France Lounge, SkyTeam Lounge and Priority Lounge in Terminal 3, and LuxxLounge in Terminal 1."
+
+parkingRates:
+  sourceUrl: https://www.frankfurt-airport.com/content/dam/fraport-travel/airport/dokumente/anreise-und-parken/Parken/en/parking_prices-frankfurt-airport.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/parking_prices-frankfurt-airport.pdf
+  sourceLabel: Fraport parking prices (Frankfurt Airport)
+  note: Drive-up stays under 7 days use the daily maximum. A 7-day stay uses the published "up to 7
+    days" price. From day 8 the airport lists a lower daily rate. Online deals are the airport's
+    example "from" prices and depend on dates.
+  options:
+    - name: Terminal Parking, drive-up
+      perDay: 43
+      weekTotal: 258
+      afterDay:
+        day: 8
+        each: 13
+    - name: Business Parking, drive-up
+      perDay: 49
+      weekTotal: 294
+      afterDay:
+        day: 8
+        each: 18
+    - name: eParking Terminal, drive-up
+      perDay: 49
+      weekTotal: 294
+      afterDay:
+        day: 8
+        each: 18
+      note: Electricity is extra.
+    - name: Holiday Parking, online example
+      stays:
+        - days: 7
+          total: 64
+          from: true
+        - days: 14
+          total: 95
+          from: true
+      note: Fraport's example starting prices. Live prices depend on dates and availability.
+    - name: Terminal Parking, online example
+      stays:
+        - days: 7
+          total: 99
+          from: true
+        - days: 14
+          total: 178
+          from: true
+      note: Fraport's example starting prices.
+    - name: Weekend Special, Terminal Parking
+      stays:
+        - days: 2
+          total: 55
+          from: true
+    - name: Weekend Special, Business Parking
+      stays:
+        - days: 2
+          total: 66
+          from: true
 ---
 
 ## Official FRA parking rates

@@ -44,6 +44,35 @@ faq:
     a: "Yes. Massport says the Silver Line SL1 is free from the airport to downtown Boston and South Station, with a free transfer to the Red Line. Riding to the airport requires a standard fare."
   - q: "Which Boston Logan lounges take Priority Pass?"
     a: "On 23 Nov 2026 Priority Pass listed The Lounge in Terminal C and the Air France Lounge in Terminal E, plus restaurant offers at Davio's (Terminal C) and Stephanies (Terminals B and E)."
+
+parkingRates:
+  sourceUrl: https://www.massport.com/logan-airport/getting-to-logan/parking/terminal-parking
+  sourceLabel: Massport terminal and economy parking
+  note: Massport does not say whether these rates include tax. A full extra day is the 6–24 hour
+    figure. The first 6 hours of an extra day are less, and this tool does not apply that
+    partial-day row.
+  options:
+    - name: Economy Parking Garage
+      perDay: 37
+      note: Each additional day is $19 for the first 6 hours and $37 for 6–24 hours. This tool uses $37
+        per day.
+    - name: Central and Terminal B garages
+      perDay: 46
+      note: Each additional day is $23 for the first 6 hours and $46 for 6–24 hours. This tool uses $46
+        per day.
+    - name: Advance Parking Reservation
+      perDay: 29
+      note: Massport says a limited number of spaces are $29 per day at the terminal garages and Economy.
+    - name: Logan Express parking, Danvers, Framingham or Woburn
+      perDay: 7
+      note: Parking only. Massport lists $9 each way for the bus when you buy online, as a limited-time
+        offer. The bus fare is not included.
+    - name: Logan Express parking, Braintree weekday
+      perDay: 9
+      note: Advance reservation only, via SpotHero. Weekend parking is a different published rate.
+    - name: Logan Express parking, Braintree weekend
+      perDay: 3
+      note: Advance reservation only, via SpotHero.
 ---
 
 ## Official BOS parking rates

@@ -39,6 +39,20 @@ faq:
     a: "Priority Pass lists Minute Suites located in Concourse D, open from 04:00 to 23:00."
   - q: "Where is the American Airlines Admirals Club located?"
     a: "American Airlines lists it on Concourse C, after security, on the mezzanine level between gates C14 and C16, open daily 4 a.m. to 7:30 p.m."
+
+parkingRates:
+  sourceUrl: https://flynashville.com/park-at-bna
+  sourceLabel: FlyNashville parking
+  note: The daily figure is the published maximum per 24 hours.
+  options:
+    - name: Economy Lot B
+      perDay: 24
+    - name: Economy Lot C
+      perDay: 24
+    - name: Terminal Garage 1 and 2
+      perDay: 36
+    - name: Valet Parking
+      perDay: 48
 ---
 
 ## Official BNA parking rates

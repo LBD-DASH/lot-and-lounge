@@ -44,6 +44,23 @@ faq:
     a: "CTA lists a $5 fare for trains boarded at O'Hare (deducted on entry there). The Blue Line runs 24 hours a day from the station under the main parking garage."
   - q: "Which O'Hare lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed two, both in Terminal 5: the Air France Lounge and the Wingtips Lounge."
+
+parkingRates:
+  sourceUrl: https://www.flychicago.com/ohare/tofrom/parking/pages/economy.aspx
+  sourceLabel: O'Hare parking
+  note: The 8–24 hour figure is the daily rate, taxes included. The $10 a day reservation fee is not a
+    lot rate and is not added here.
+  options:
+    - name: Economy Lots G and H
+      perDay: 16
+    - name: Economy Lot F (covered)
+      perDay: 30
+    - name: Main Garage levels 2–6, Lots B and C
+      perDay: 43
+    - name: Terminal 5 Garage and Lot D
+      perDay: 43
+    - name: Main Garage, Level 1 (hourly)
+      perDay: 79
 ---
 
 ## Official O'Hare parking rates

@@ -46,6 +46,31 @@ faq:
     a: "The DART Orange Line leaves from Terminal A for downtown Dallas. From Terminal B you can take the DART Silver Line to North Dallas or Trinity Metro's TEXRail to downtown Fort Worth. DART lists a 3-Hour Local Pass at $3 and a Local Day Pass at $6; its $9 Regional Day Pass also covers Trinity Metro."
   - q: "Which DFW lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed two lounges: The Club DFW in Terminal D and a Plaza Premium Lounge in Terminal E. It also listed a restaurant offer at Drew Pearson's Sports 88 (Terminal E), Minute Suites (Terminal A) and Gameway (Terminals B and E)."
+
+parkingRates:
+  sourceUrl: https://www.dfwairport.com/park/remote/
+  sourceLabel: DFW parking rates
+  note: The 6–24 hour row is the daily figure used here. TollTag and card are both published. Prebook
+    prices vary by date, so they are not included.
+  options:
+    - name: Remote North or South, TollTag
+      perDay: 14
+    - name: Remote North or South, card
+      perDay: 16
+    - name: Express North uncovered, TollTag
+      perDay: 20
+    - name: Express North uncovered, card
+      perDay: 22
+    - name: Express North covered, TollTag
+      perDay: 23
+    - name: Express North covered, card
+      perDay: 25
+    - name: Terminal garages, TollTag
+      perDay: 37
+    - name: Terminal garages, card
+      perDay: 40
+    - name: Valet
+      perDay: 55
 ---
 
 ## Official DFW parking rates

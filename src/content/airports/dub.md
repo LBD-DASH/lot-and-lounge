@@ -46,6 +46,19 @@ faq:
     a: "Dublin Bus lists a single fare of €2.00 with a Leap Card, and its airport page gives a standard cash fare of €2.60, coins only. Route 16 runs every 10–15 minutes and route 41 runs around the clock."
   - q: "Which Dublin Airport lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed the Liffey Lounge, between Terminals 1 and 2. Dublin Airport says walk-in and card-holder access there is subject to availability."
+
+parkingRates:
+  sourceUrl: https://www.dublinairport.com/car-parks/car-park-booking-faqs
+  sourceLabel: Dublin Airport parking rates
+  note: Drive-up rates. Terminal 2 Surface has no drive-up rate on the page, so it is not priced.
+  options:
+    - name: Holiday Blue
+      perDay: 20
+    - name: Express Red
+      perDay: 25
+    - name: Short-term car parks (T1 and T2)
+      perDay: 50
+      note: €50 per day maximum. Shorter stays are €4 for the first hour and €6 each extra hour.
 ---
 
 ## Official DUB parking rates

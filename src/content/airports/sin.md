@@ -46,6 +46,20 @@ faq:
     a: "From Changi Airport MRT Station (CG2) take the train to Tanah Merah (EW4), then change to the East West Line towards Tuas Link. You can also change at Expo for the Downtown Line. Fares depend on distance; pay with a contactless Mastercard, Visa or NETS card or an EZ-Link card."
   - q: "Which Changi lounges can anyone pay to use?"
     a: "Changi lists three pay-per-use lounges, all open 24 hours: Plaza Premium Lounge (T1), Ambassador Transit Lounge (T2 and T3) and Blossom – SATS & Plaza Premium Lounge (T4). Adult walk-in rates start at S$55 for 3 hours. All of them are in the transit area, so you must have cleared immigration."
+
+parkingRates:
+  sourceUrl: https://www.changiairport.com/en/at-changi/facilities-and-services-directory/airport-parking.html
+  sourceLabel: Changi Airport parking
+  note: There is no daily cap. A full day is 96 times the 15-minute rate, which is the 24-hour figure
+    printed on the page. A partial last day would cost less. T1/Jewel short-term jumps to S$5 per 30
+    minutes after 90 minutes and is not priced for a trip.
+  options:
+    - name: Hub & Spoke
+      perDay: 57.6
+      note: S$0.60 per 15 minutes. A full day is S$57.60.
+    - name: T2, T3, T4 car parks, or T1/Jewel general parking
+      perDay: 62.4
+      note: S$0.65 per 15 minutes. A full day is S$62.40.
 ---
 
 ## Where to park at Changi

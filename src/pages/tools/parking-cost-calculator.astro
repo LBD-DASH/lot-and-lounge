@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import ParkingCalculator from '../../components/ParkingCalculator.astro';
+import { airportsForTools } from '../../lib/tool-airports';
+import { absUrl, withBase } from '../../lib/url';
+
+const airports = await airportsForTools();
+const title = 'Airport Parking Cost Calculator';
+const description = 'Add up an airport’s published parking rates for your dates or a number of days, then compare them with a rideshare fare you enter. No guessed rates.';
+const path = 'tools/parking-cost-calculator/';
+const faq = [
+  {
+    q: 'Where do these parking rates come from?',
+    a: 'Each figure is copied from that airport’s page on this site, which cites the airport operator and the date it was checked. The result shows that date and a link to the source. If a price could not be copied as a daily or stay total without guessing, it is left out.',
+  },
+  {
+    q: 'Is this the amount I will be charged?',
+    a: 'No. The total multiplies the published daily, 24-hour, or printed stay figure by the length you enter. Airports often charge by the hour inside a day, add tax, or change a pre-book price by date. Rates as published by the airport, check before you go.',
+  },
+  {
+    q: 'How is the number of days worked out?',
+    a: 'If you enter a number of days, that number is the number of published days. If you enter dates without times, days are the return date minus the departure date, and a same-day trip counts as 1. If you enter both times, days are the hours between them divided by 24, rounded up.',
+  },
+  {
+    q: 'Why is the rideshare fare blank?',
+    a: 'This tool does not publish a rideshare price. Type the one-way fare from your own app. The comparison uses twice that number and nothing else.',
+  },
+  {
+    q: 'Why is a parking option missing?',
+    a: 'Some lots are hourly only, some pre-book prices change by date, and some of an airport’s own pages disagree. Those are not given a made-up daily rate. The airport page still shows what the operator published.',
+  },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: title,
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description,
+    url: absUrl(path, Astro.site),
+    isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Airports', item: absUrl('', Astro.site) },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: absUrl('tools/', Astro.site) },
+      { '@type': 'ListItem', position: 3, name: 'Parking cost calculator', item: absUrl(path, Astro.site) },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#f5a524">Free tool · in your browser</span>
+      <h1>Airport parking cost calculator</h1>
+    </div>
+  </header>
+  <div class="bay-strip" aria-hidden="true"></div>
+  <section class="section">
+    <div class="wrap tool-page">
+      <p class="lede">Compare the lots already listed on an airport page. Pre-book “from” rates stay labelled as minimums, not quotes.</p>
+      <ParkingCalculator mode="page" airports={airports} />
+      <h2>How a day is counted</h2>
+      <p>A number of days is used as you type it. Dates without times use the calendar difference, with a same-day stay counted as one day. Both times use ceil(hours ÷ 24), so a stay of 24 hours and one minute is two days. Hourly prices inside a single day are not applied. When the airport page prints a different total for that length, such as a weekly cap, that printed total is used and the formula says so.</p>
+      <p>The same calculator sits on each airport page, already set to that airport. <a href={withBase('tools/when-to-leave/')}>When should I leave?</a> is separate, and it does not use these rates.</p>
+      <h2>FAQ</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <noscript><p>This calculator adds the totals in your browser. With JavaScript off, the 7-day totals are still on each airport page.</p></noscript>
+    </div>
+  </section>
+</Base>

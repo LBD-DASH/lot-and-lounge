@@ -40,6 +40,19 @@ faq:
     a: "₩13,000 for adults and ₩9,500 for children, non-stop to Seoul Station. AREX shows the standard fare as ₩18,500 from Terminal 1 and ₩19,100 from Terminal 2. Journey times are 43 minutes from Terminal 1 and 51 minutes from Terminal 2 (AREX, checked 20 Nov 2026)."
   - q: "Which Incheon lounges are not airline-branded?"
     a: "The airport lists SKY HUB Lounges and Matina Lounges in both terminals, plus a SKY HUB Lounge in the Concourse. In Terminal 1 the SKY HUB Lounges (East and West) are listed as open 24 hours, with a 21:30–22:00 break."
+
+parkingRates:
+  sourceUrl: https://www.airport.kr/ap_en/1497/subview.do
+  sourceLabel: Incheon airport parking fees
+  note: The daily rate is the figure used here. The first 10 minutes are free, and shorter stays use
+    the hourly rows.
+  options:
+    - name: Long-term, including T1 Parking Tower
+      perDay: 9000
+    - name: Reserved
+      perDay: 9000
+    - name: Short-term
+      perDay: 24000
 ---
 
 ## Where to park at Incheon

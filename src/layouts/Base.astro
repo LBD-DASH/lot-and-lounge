@@ -84,6 +84,7 @@ const fullTitle = (withBrand.length <= 70 ? withBrand : title).slice(0, 70).trim
           <a href={withBase('')}>Airports</a>
           <a href={withBase('guides/')}>Guides</a>
           <a href={withBase('holiday-airport-guide/')} aria-current={onHoliday ? 'page' : undefined}>Holiday</a>
+          <a href={withBase('tools/')}>Tools</a>
           <a class="hide-sm" href={withBase('affiliate-disclosure/')}>Disclosure</a>
           <a href={withBase('about/')}>About</a>
           <a class="nav-cta hide-sm" href={withBase('#airports')}>Find your airport</a>
@@ -106,6 +107,8 @@ const fullTitle = (withBrand.length <= 70 ? withBrand : title).slice(0, 70).trim
         <ul class="foot-links">
           <li><Icon name="book" size={16} /><a href={withBase('guides/')}>Guides</a></li>
           <li><Icon name="ticket" size={16} /><a href={withBase('holiday-airport-guide/')}>Holiday airport guide</a></li>
+          <li><Icon name="calc" size={16} /><a href={withBase('tools/parking-cost-calculator/')}>Parking cost calculator</a></li>
+          <li><Icon name="clock" size={16} /><a href={withBase('tools/when-to-leave/')}>When should I leave?</a></li>
           <li><Icon name="clipboard" size={16} /><a href={withBase('checklist/')}>Free packing checklist</a></li>
           <li><Icon name="shield" size={16} /><a href={withBase('affiliate-disclosure/')}>Affiliate disclosure</a></li>
           <li><Icon name="check" size={16} /><a href={withBase('privacy/')}>Privacy</a></li>

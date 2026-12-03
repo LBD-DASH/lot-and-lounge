@@ -46,6 +46,23 @@ faq:
     a: "Yes. SEPTA's Airport Regional Rail Line runs every 30 minutes, with stations at every terminal. PHL's page doesn't list fares, so check SEPTA."
   - q: "Which PHL lounges take Priority Pass?"
     a: "On 24 Nov 2026 Priority Pass listed no traditional lounges at PHL, only Minute Suites and XpresSpa in Terminal B."
+
+parkingRates:
+  sourceUrl: https://www.phl.org/parking/garages
+  sourceLabel: PHL parking
+  note: Economy is a daily flat rate, taxes and fees included. Garage and Short-Term use the published
+    up-to-24-hour rates.
+  options:
+    - name: Economy Lot
+      perDay: 18
+    - name: Garage (upper levels)
+      perDay: 32
+    - name: Short-Term (ground level)
+      stays:
+        - days: 1
+          total: 54
+      note: Up to 24 hours is $54. PHL says Short-Term does not allow overnight parking, so longer stays
+        are not priced.
 ---
 
 ## Official PHL parking rates

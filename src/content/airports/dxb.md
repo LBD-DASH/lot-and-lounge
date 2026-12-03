@@ -32,6 +32,38 @@ faq:
     a: "Yes. Priority Pass lists lounges in Terminal 1 Concourse D, Terminal 2 and Terminal 3 Concourses A, B and C, plus Sleepover rest areas and spas."
   - q: "Which terminals have Dubai Metro access?"
     a: "Dubai Airports says the Metro Red Line connects from DXB Terminals 1 and 3."
+
+parkingRates:
+  sourceUrl: https://dubaiairports.ae/transport/car-parking
+  sourceLabel: Dubai Airports car parking
+  note: The first figure is the published 1-day maximum. Each day after that is the published
+    additional-day rate.
+  options:
+    - name: Terminal 2 Car Park B, Economy
+      bands:
+        - through: 1
+          each: 70
+        - each: 50
+    - name: Terminal 1 Car Park B, Economy
+      bands:
+        - through: 1
+          each: 85
+        - each: 75
+    - name: Terminal 1 Car Park A, Premium
+      bands:
+        - through: 1
+          each: 125
+        - each: 100
+    - name: Terminal 2 Car Park A, Premium
+      bands:
+        - through: 1
+          each: 125
+        - each: 100
+    - name: Terminal 3, all levels
+      bands:
+        - through: 1
+          each: 125
+        - each: 100
 ---
 
 ## Official DXB parking rates

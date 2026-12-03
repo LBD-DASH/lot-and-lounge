@@ -40,6 +40,21 @@ faq:
     a: "The TRAX Green Line one-way fare is $2.50, per SLC. The Airport station is outside the terminal on the east side; exit door 1A and go east."
   - q: "Which SLC lounges take Priority Pass?"
     a: "On 24 Nov 2026 Priority Pass listed no traditional lounges at SLC, only Minute Suites and XpresSpa in Concourse A."
+
+parkingRates:
+  sourceUrl: https://slcairport.com/parking-transportation/parking/
+  sourceLabel: SLC parking
+  options:
+    - name: Long-Term Economy
+      perDay: 14
+    - name: Lot E
+      perDay: 25
+    - name: Hourly Garage, levels 2 to 5
+      perDay: 45
+    - name: Daily Garage, levels 2 and 3
+      perDay: 45
+    - name: Premium Reserved, Garage level 2
+      perDay: 65
 ---
 
 ## Official SLC parking rates

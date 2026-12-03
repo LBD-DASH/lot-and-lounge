@@ -36,6 +36,32 @@ faq:
     a: "Yes. ACSA allows a 20-minute free grace period to collect passengers. Pick-up then costs R30 for 21 to 40 minutes and R60 for 41 to 60 minutes."
   - q: "Which lounges are available to Priority Pass members at CPT?"
     a: "Priority Pass lists the Bidvest Premier Lounge and the CPT Premier Lounge in the International Terminal, and the Bidvest Premier Lounge in the Domestic Terminal."
+
+parkingRates:
+  sourceUrl: https://www.airports.co.za/Documents/ParkingTariffs.pdf
+  sourceLabel: ACSA parking tariffs
+  note: Parkade totals treat each extra day as two of the published 12-hour charges. P-5 under 7 days
+    is a different printed band (0–5 days R1 040), so those stays are not priced.
+  options:
+    - name: P-5 Long Stay
+      package:
+        minDays: 7
+        base: 504
+        each: 72
+      note: The 7-day band is printed as 7 × R72. Then R72 per 24 hours. The sheet also shows a 0–5 day
+        band of R1 040.
+    - name: Parkade 3 and 4 (shade)
+      bands:
+        - through: 1
+          each: 160
+        - each: 220
+      note: R160 for 12–24 hours, then R110 per 12 hours.
+    - name: Parkade 1 and 2
+      bands:
+        - through: 1
+          each: 230
+        - each: 300
+      note: R230 for 12–24 hours, then R150 per 12 hours.
 ---
 
 ## Official CPT parking rates

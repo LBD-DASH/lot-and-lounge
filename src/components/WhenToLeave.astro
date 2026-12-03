@@ -1,0 +1,126 @@
+---
+import { AIRLINE_WINDOW, BAG_BUFFER_MIN, HOUSE_BUFFER_MIN, PARKING_BUFFERS } from '../lib/leave-time';
+import { groupByRegion } from '../lib/regions';
+import type { AirportTool } from '../lib/tool-airports';
+
+interface Props { airports: AirportTool[] }
+const { airports } = Astro.props;
+const groups = groupByRegion(airports, (a) => a.country);
+const configId = 'wl-config';
+const payload = JSON.stringify({
+  airports: airports.map((a) => ({ id: a.id, iata: a.iata, airportName: a.airportName, parkingHref: a.parkingHref })),
+}).replace(/</g, '\\u003c');
+const parkingRows = Object.entries(PARKING_BUFFERS);
+---
+<section class="pc" data-leave-calc data-config={configId}>
+  <form class="tool-form" action="#leave-results" autocomplete="off">
+    <div class="tool-field">
+      <label for="wl-flight">Flight departure</label>
+      <input id="wl-flight" name="flight" type="datetime-local" required />
+      <p class="pc-hint">Use the clock time on your ticket. It is not converted to another time zone.</p>
+    </div>
+
+    <fieldset class="tool-field">
+      <legend>Flight</legend>
+      <div class="tool-choice cols-2">
+        <label><input type="radio" name="haul" value="domestic" checked /> Domestic</label>
+        <label><input type="radio" name="haul" value="international" /> International</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="tool-field">
+      <legend>Bags</legend>
+      <div class="tool-choice cols-2">
+        <label><input type="radio" name="bags" value="no" checked /> No checked bag</label>
+        <label><input type="radio" name="bags" value="yes" /> Checking a bag</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="tool-field">
+      <legend>Parking type</legend>
+      <div class="tool-choice cols-2">
+        {parkingRows.map(([id, row]) => (
+          <label><input type="radio" name="parking" value={id} required /> {row.label} <span class="pc-optional">({row.minutes} min)</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="tool-field">
+      <label for="wl-drive">Drive to the airport (minutes)</label>
+      <input id="wl-drive" name="drive" type="number" inputmode="numeric" min="0" max="720" step="1" required />
+      <p class="pc-hint">Your own drive time. This does not look up traffic.</p>
+    </div>
+
+    <div class="tool-field">
+      <label for="wl-airport">Airport <span class="pc-optional">(for the parking link)</span></label>
+      <select id="wl-airport" name="airport">
+        <option value="">Choose an airport…</option>
+        {groups.map((g) => (
+          <optgroup label={g.region}>
+            {g.items.map((a) => <option value={a.id}>{a.iata} · {a.city}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+
+    <button class="btn btn-amber" type="submit">Show leave time</button>
+  </form>
+
+  <p class="pc-error" data-error role="alert"></p>
+  <p id="leave-results" class="pc-live" data-live aria-live="polite"></p>
+  <div data-results></div>
+  <script type="application/json" id={configId} set:html={payload} />
+</section>
+
+<h2>The formula</h2>
+<p>
+  Leave home = flight time − airline window − bag allowance − parking allowance − the drive you enter − {HOUSE_BUFFER_MIN} minutes
+  to leave the house.
+</p>
+<p>This is a guide, not a guarantee. Security lines, traffic, shuttle waits and airline cut-offs vary.</p>
+<div class="tool-table-wrap">
+  <table class="tool-table">
+    <caption>Rule-of-thumb buffers used above. They are not airport rules.</caption>
+    <thead>
+      <tr><th scope="col">Buffer</th><th scope="col">Time</th><th scope="col">What it is</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Domestic arrival window</th>
+        <td>{AIRLINE_WINDOW.domestic / 60} hours</td>
+        <td>A common airline suggestion to be at the airport before a domestic departure.</td>
+      </tr>
+      <tr>
+        <th scope="row">International arrival window</th>
+        <td>{AIRLINE_WINDOW.international / 60} hours</td>
+        <td>A common airline suggestion to be at the airport before an international departure.</td>
+      </tr>
+      <tr>
+        <th scope="row">Checked bag</th>
+        <td>{BAG_BUFFER_MIN} minutes</td>
+        <td>Extra rule of thumb for a bag-drop queue, on top of the airline window. Zero if you are not checking a bag.</td>
+      </tr>
+      {parkingRows.map(([, row]) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td>{row.minutes} minutes</td>
+          <td>Rule of thumb to park and reach the terminal. Not a shuttle timetable.</td>
+        </tr>
+      ))}
+      <tr>
+        <th scope="row">Leaving the house</th>
+        <td>{HOUSE_BUFFER_MIN} minutes</td>
+        <td>Rule of thumb to lock up and get in the car.</td>
+      </tr>
+      <tr>
+        <th scope="row">Drive</th>
+        <td>What you enter</td>
+        <td>Your drive. Live traffic is not included.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<script>
+  import { mountLeaveCalculators } from '../scripts/leave-calculator';
+  mountLeaveCalculators();
+</script>

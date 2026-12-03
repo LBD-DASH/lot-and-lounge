@@ -36,6 +36,29 @@ faq:
     a: "RTC lists Route 108 and the RED LINE as stopping at Terminal 1 on Ground Level Zero. Terminal 3 is reached with the airport's free inter-terminal shuttle. RTC's residential-route fare table lists $2 for a single ride, $3 for a 2-hour pass and $5 for a 24-hour pass."
   - q: "Which Harry Reid lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed The Club LAS in Terminal 1 and in Terminal 3. It also listed The Chiroport and XpresSpa spa services, but not the Chase Sapphire Lounge by The Club."
+
+parkingRates:
+  sourceUrl: https://www.harryreidairport.com/parking/
+  sourceLabel: Harry Reid airport parking
+  note: Drive-up totals use the daily maximum. The Saturday–Wednesday and Thursday–Friday long-term
+    discounts change by day, so they are not multiplied here.
+  options:
+    - name: Economy
+      perDay: 14
+    - name: Remote
+      perDay: 14
+    - name: Long Term
+      perDay: 20
+    - name: Terminal 3 reservation
+      perDay: 23
+      note: Reservation rate published by the airport.
+    - name: Terminal 1 reservation
+      perDay: 30
+      note: Reservation rate published by the airport.
+    - name: Valet
+      perDay: 34
+    - name: Short Term garages
+      perDay: 38
 ---
 
 ## Official LAS parking rates

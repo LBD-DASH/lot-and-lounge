@@ -39,6 +39,22 @@ faq:
     a: "MSY's parking rates page says credit card only."
   - q: "What Priority Pass lounge is at MSY?"
     a: "Priority Pass lists The Club MSY in Concourse A, with hours 04:00 - 21:00."
+
+parkingRates:
+  sourceUrl: https://flymsy.com/parking
+  sourceLabel: MSY parking
+  note: The daily figure is the published maximum per day.
+  options:
+    - name: Economy Garage
+      perDay: 12
+    - name: Surface Lot
+      perDay: 20
+    - name: Long Term
+      perDay: 22
+    - name: Short Term
+      perDay: 26
+    - name: Valet
+      perDay: 36
 ---
 
 ## Official MSY parking rates

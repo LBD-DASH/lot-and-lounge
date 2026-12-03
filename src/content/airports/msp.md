@@ -46,6 +46,20 @@ faq:
     a: "Yes, travel between the airport terminals is free and runs 24 hours."
   - q: "Which MSP lounges take Priority Pass?"
     a: "On 23 Nov 2026 Priority Pass listed Portal Lounge, Escape Lounges and PGA MSP Lounge, all in Terminal 1, plus The Chiroport at Gates G9, F7 and C12."
+
+parkingRates:
+  sourceUrl: https://www.mspairport.com/parking
+  sourceLabel: MSP airport parking
+  note: Daily maximums, before tax, as the airport's week arithmetic is stated.
+  options:
+    - name: Quick Ride Ramp
+      perDay: 19
+    - name: Value Parking
+      perDay: 23
+    - name: Daily Parking (Terminal 1 ramps)
+      perDay: 30
+    - name: Valet at Terminal 1
+      perDay: 55
 ---
 
 ## Official MSP parking rates

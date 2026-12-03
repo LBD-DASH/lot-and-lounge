@@ -48,6 +48,22 @@ faq:
     a: "BART's fare calculator gave an adult Clipper fare of $11.80 one way from SFO to Powell St or Embarcadero on 21 Nov 2026 ($4.40 senior/disabled Clipper, $5.90 youth Clipper). The SFO BART station is in the International Terminal."
   - q: "Which SFO lounges take Priority Pass?"
     a: "On 21 Nov 2026 Priority Pass listed The Club SFO and the Alaska Lounge (additional fee) in Terminal 1, plus the Air India Maharajah Lounge, China Airlines Lounge, Golden Gate Lounge and Virgin Atlantic Clubhouse in International Terminal A."
+
+parkingRates:
+  sourceUrl: https://www.flysfo.com/passengers/parking/long-term
+  sourceLabel: SFO parking
+  note: SFO publishes no weekly rate. Totals use the maximum per 24 hours. Online booking prices are
+    not printed on the rates page.
+  options:
+    - name: Long-Term Parking
+      perDay: 27
+    - name: International Garage A or G
+      perDay: 37
+    - name: Domestic Garage
+      perDay: 41
+    - name: ParkFAST
+      perDay: 70
+      note: Booked only. 8-hour minimum stay.
 ---
 
 ## Official SFO parking rates

@@ -50,6 +50,18 @@ faq:
     a: "WMATA Metrorail fares are $2.25 to $6.75 by distance on weekdays from 5 a.m. to 9:30 p.m., and $2.25 to $2.50 on weekday evenings and weekends. The airport station is on the Blue and Yellow lines."
   - q: "Are there Priority Pass lounges at DCA?"
     a: "No. On 25 Nov 2026 Priority Pass's United States list did not include Reagan National."
+
+parkingRates:
+  sourceUrl: https://www.flyreagan.com/parking-transportation/parking-information
+  sourceLabel: Reagan National parking information
+  note: The daily figure is the published maximum per 24 hours.
+  options:
+    - name: Economy Lot
+      perDay: 25
+    - name: Parking 1 (Terminal 1)
+      perDay: 35
+    - name: Parking 2 (Terminal 2)
+      perDay: 35
 ---
 
 ## Official DCA parking rates

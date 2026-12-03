@@ -36,6 +36,37 @@ faq:
     a: "NS sells e-tickets between Amsterdam and Schiphol Airport from €5.50 and says the trip takes about 16 minutes; NS adds a €1.60 surcharge to tickets that aren't e-tickets. Schiphol says trains run eight times an hour between Amsterdam CS and Schiphol."
   - q: "Which Schiphol lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed Aspire Lounge (No.41) in Departure Hall 2 and Aspire Lounge (No.26) in Departure Hall 1."
+
+parkingRates:
+  sourceUrl: https://www.schiphol.nl/en/parking/parking-rates-without-a-reservation/
+  sourceLabel: Schiphol parking rates without a reservation
+  note: Drive-up rates. The 24–48 hour figure is the total for that stay, then a charge per extra day.
+    Schiphol says booking ahead is often cheaper. The page does not mention VAT.
+  options:
+    - name: P3 Long Term Unsheltered
+      bands:
+        - through: 1
+          each: 59.5
+        - through: 2
+          each: 40.5
+        - each: 16
+      note: €59.50 for 0–24 hours, €100 for 24–48 hours, then €16 per additional day.
+    - name: P3 Long Term Sheltered
+      bands:
+        - through: 1
+          each: 59.5
+        - through: 2
+          each: 50.5
+        - each: 16
+      note: €59.50 for 0–24 hours, €110 for 24–48 hours, then €16 per additional day.
+    - name: P1 (same prices as pick-up and drop-off)
+      bands:
+        - through: 1
+          each: 59.5
+        - through: 2
+          each: 59.5
+        - each: 100
+      note: €59.50 for 0–24 hours, €119 for 24–48 hours, then €100 per additional day.
 ---
 
 ## Official AMS parking rates

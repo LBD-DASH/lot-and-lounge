@@ -36,6 +36,23 @@ faq:
     a: "No tickets are issued on entry. The car parks are automated, and you enter and pay with an Octopus card, Visa, Mastercard, UnionPay or American Express card."
   - q: "Which lounges at Hong Kong airport can anyone pay to use?"
     a: "The airport lists Plaza Premium Lounge near Gate 1 (East Hall, 24 hours), near Gate 35 and near Gate 60 (West Hall, 24 hours), Plaza Premium First near Gates 1 and 35, Kyra Lounge near Gate 23 and Kyra | Taste by Priceless near Gate 40. Check the operator for current prices."
+
+parkingRates:
+  sourceUrl: https://www.hongkongairport.com/en/transport/parking/parking-charges.page
+  sourceLabel: Hong Kong airport parking charges
+  note: Car Parks 3 and 4 charge the hourly or the daily rate, whichever is less. For a full day the
+    daily rate is the lower one. Car Park 1 has no daily rate, so it is not priced. The airport says
+    the 3-day offer may be suspended.
+  options:
+    - name: Car Park 3 or 4, long-term offer
+      perDay: 256
+      package:
+        minDays: 3
+        base: 470
+        each: 256
+      note: First 3 days HK$470, then HK$256 a day. Stays under 3 days use the daily rate of HK$256.
+    - name: Car Park 3 or 4, daily rate
+      perDay: 256
 ---
 
 ## Where to park at Hong Kong airport

@@ -34,6 +34,17 @@ faq:
     a: "The Airport Rail Link station is on Level B1 of the main terminal, with trains from 05:30 to 24:00. The airport's page doesn't list fares, so check at the station or with the operator's call centre (+66 2 091 1595)."
   - q: "Is drop-off free at Suvarnabhumi?"
     a: "AOT's rate tables say pick-up and drop-off vehicles are free for 15 minutes."
+
+parkingRates:
+  sourceUrl: https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/All_parking_zones_at_Suvarnabhumi_Airport?lang=en
+  sourceLabel: Suvarnabhumi parking zones and AOT car parking rates
+  note: Each 24 hours is charged at the published 7–24 hour rate, then the count starts again. A
+    partial extra day uses the hourly rows, which this tool does not apply.
+  options:
+    - name: Long-term parking, Zone A or D
+      perDay: 140
+    - name: Zones 2–7
+      perDay: 250
 ---
 
 ## Where to park at Suvarnabhumi

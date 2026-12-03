@@ -36,6 +36,21 @@ faq:
     a: "Miami-Dade Transit lists the Metrorail fare at $2.25, or $1.10 with a discount. Trains to the airport on the Orange Line run every 15 minutes, and Metrorail operates from 5 a.m. to midnight."
   - q: "Which MIA lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed an AV/TAP VIP Lounge and a Turkish Airlines Lounge in the South Terminal (Concourses H and J), and a Turkish Airlines Lounge in the North Terminal (Concourses D and E). It also listed Corona Beach House and XpresSpa."
+
+parkingRates:
+  sourceUrl: https://www.miami-airport.com/airport-parking.asp
+  sourceLabel: MIA official parking
+  note: The page does not say whether tax is included. Economy adds a $0.35 convenience fee per
+    transaction, included once here, not per day.
+  options:
+    - name: Economy Park & Ride
+      perDay: 12
+      once: 0.35
+    - name: Garages (Dolphin, Flamingo, Ibis)
+      perDay: 25
+    - name: Valet
+      perDay: 39
+      note: Daily maximum $39. The first day is also listed at $25 for 0–3 hours.
 ---
 
 ## Official MIA parking rates

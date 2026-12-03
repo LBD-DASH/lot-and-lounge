@@ -52,6 +52,23 @@ faq:
     a: "The airport says a Silver Line trip to Metro Center is $6.75 on weekdays. Fares drop to $2.25 to $2.50 after 9:30 p.m. on weekdays and all day on weekends."
   - q: "Which IAD lounges take Priority Pass?"
     a: "On 25 Nov 2026 Priority Pass listed the Air France - KLM Lounge and Virgin Atlantic Clubhouse in Concourse A and the Turkish Airlines Lounge Washington in Concourse B, plus Chef Geoff's (Concourse C) and Gameway (Concourse E)."
+
+parkingRates:
+  sourceUrl: https://www.flydulles.com/parking-transportation/parking-information
+  sourceLabel: Dulles parking information
+  note: Week totals use the published maximum per 24 hours. Valet is also listed at $10 per hour after
+    day 1, with those same 24-hour maximums.
+  options:
+    - name: Economy Parking Lot
+      perDay: 20
+    - name: Parking Garages 1 and 2
+      perDay: 25
+    - name: Valet, Service Center drop-off
+      perDay: 39
+    - name: Terminal Parking
+      perDay: 40
+    - name: Valet, curbside drop-off
+      perDay: 45
 ---
 
 ## Official IAD parking rates

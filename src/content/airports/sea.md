@@ -40,6 +40,20 @@ faq:
     a: "The Link 1 Line adult fare is a flat $3 one way ($1 senior, disabled or ORCA LIFT; free for 18 and under). Sound Transit says the ride to downtown takes 38 minutes."
   - q: "Which SEA lounges take Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed The Club SEA in Concourse A and The Club SEA in the South Satellite."
+
+parkingRates:
+  sourceUrl: https://www.portseattle.org/sea/parking/parking-information
+  sourceLabel: Port of Seattle parking
+  note: The Port says rates include taxes and fees. General Parking's weekly rate is used for exactly
+    7 days. Any other length uses the daily maximum. An 8-day total is not published.
+  options:
+    - name: General Parking
+      perDay: 37
+      weekTotal: 222
+      note: A 7-day stay uses the published $222 weekly rate, not 7 × $37.
+    - name: Reserved Parking
+      perDay: 47
+      note: No weekly rate. Advance booking is required. Minimum stay 2 days (25 hours).
 ---
 
 ## Official SEA parking rates

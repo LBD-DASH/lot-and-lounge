@@ -48,6 +48,24 @@ faq:
     a: "Heathrow Express to Paddington is £26.00 for a Standard single, or from £10.00 for an Advance Discounted Single booked 30+ days ahead. Heathrow says Elizabeth line journeys to or through Zone 1 start from £13.90."
   - q: "Which Heathrow lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed No.1 Lounge and Plaza Premium Lounge (Terminal 2); No1 Lounge Heathrow, My Lounge, Clubrooms (additional fee) and Plaza Premium Lounge (Terminal 3); Blush Lounge by Plaza Premium Group and Plaza Premium Lounge (Terminal 4); and Plaza Premium Lounge (Terminal 5)."
+
+parkingRates:
+  sourceUrl: https://www.heathrow.com/transport-and-directions/heathrow-parking/heathrow-terminal-parking
+  sourceLabel: Heathrow parking
+  note: Drive-up rates. Pre-booked prices are not printed as a daily grid.
+  options:
+    - name: Park & Ride
+      bands:
+        - through: 1
+          each: 50
+        - each: 40
+      note: £50 the first day, then £40 each extra 24 hours.
+    - name: Terminal Parking
+      perDay: 100
+      note: £100 day maximum, then £100 each extra 24 hours.
+    - name: T5 Fast Track / overheight
+      perDay: 115
+      note: £115 per day.
 ---
 
 ## Official LHR parking rates

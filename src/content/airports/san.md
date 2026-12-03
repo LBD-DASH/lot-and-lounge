@@ -41,6 +41,17 @@ faq:
     a: "Catch the Airport Flyer #992 public bus in front of each terminal, request a Regional Day Pass for $5, exit at Broadway and Kettner, and take the Blue Line Trolley toward San Ysidro from American Plaza Transit Center."
   - q: "Which lounges are available to Priority Pass members at SAN?"
     a: "Priority Pass lists the Aspire Lounge in Terminal 2, plus dining and spa options such as PGA Tour Grill and Be Relax Spa."
+
+parkingRates:
+  sourceUrl: https://www.san.org/before-you-go-travel-tips/parking-information/
+  sourceLabel: SAN parking information
+  options:
+    - name: Terminal 1 Parking Plaza
+      perDay: 40
+    - name: Terminal 2 Parking Plaza
+      perDay: 40
+    - name: Valet Parking
+      perDay: 60
 ---
 
 ## Official SAN parking rates

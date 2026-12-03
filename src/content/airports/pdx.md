@@ -37,6 +37,23 @@ faq:
     a: "The MAX Red Line costs $2.80 for Adults 18-64, and $1.40 for Honored Citizens and Youth."
   - q: "What Priority Pass options are available at PDX?"
     a: "Priority Pass lists the Escape Lounge PDX in Concourse D and Capers Bistro in Concourse C."
+
+parkingRates:
+  sourceUrl: https://www.flypdx.com/Parking
+  sourceLabel: PDX parking
+  note: PDX does not say whether rates include tax. Economy is published as $15 a day with the 7th day
+    free. This tool waives day 7 only.
+  options:
+    - name: Economy
+      perDay: 15
+      freeDay: 7
+      note: The 7th day is free. Other days are $15. A later free day is not assumed.
+    - name: Long-Term garage
+      perDay: 24
+    - name: Short-Term garage
+      perDay: 30
+    - name: Valet
+      perDay: 45
 ---
 
 ## Official PDX parking rates

@@ -36,6 +36,47 @@ faq:
     a: "The Paris Region <> Airports ticket costs €14 per trip at full price (€7 reduced), valid across all zones, on rates applicable from 1 January 2026 (Île-de-France Mobilités)."
   - q: "Which CDG lounges can I pay to use?"
     a: "Paris Aéroport's Extime Lounge has lounges in Terminal 1 and Terminals 2B and 2D, with adult access at CDG1 from €95. Air France sells a paid Lounge option at some airports, subject to availability. Priority Pass listed YotelAir Paris Charles de Gaulle (Terminal 2E) on 20 Nov 2026."
+
+parkingRates:
+  sourceUrl: https://www.extime.com/fr/paris/parking/aeroport-cdg/tarifs
+  sourceLabel: Paris Aéroport CDG parking tariff (no booking)
+  note: Rates without a booking. The page does not say whether VAT is included, except for EV
+    charging. Online booking is offered at other prices that are not printed as a daily grid.
+  options:
+    - name: "Economy: PR ECO, PX ECO"
+      bands:
+        - through: 1
+          each: 50
+        - through: 6
+          each: 25
+        - through: 10
+          each: 20
+        - each: 15
+      note: €50 the first day, then €25 a day through 6 days (€175), then €20 a day through 10 days
+        (€255), then €15 a day. PW ECO is online booking only and has no drive-up grid here.
+    - name: "Close to the terminals: P1, PAB, PEF, P3, PG"
+      bands:
+        - through: 1
+          each: 60
+        - through: 7
+          each: 35
+        - each: 30
+      note: €60 the first day, €95 for 2 days, then €35 a day through the €270 7-day total, then €30 a
+        day.
+    - name: PCD (renovated, 2C and 2D)
+      bands:
+        - through: 1
+          each: 62
+        - through: 7
+          each: 35
+        - each: 30
+      note: €62 the first day, €97 for 2 days, then €35 a day through the €272 7-day total, then €30 a
+        day.
+    - name: Motorbikes in P1, PAB and PEF
+      perDay: 28
+      weekTotal: 111
+      note: €28 a day, and €111 for 7 days. Other lengths use €28 a day. Motorbike spaces cannot be
+        booked.
 ---
 
 ## Official CDG parking rates

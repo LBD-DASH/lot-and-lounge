@@ -56,6 +56,17 @@ faq:
     a: "METRO's 500 Downtown Direct runs nonstop for $4.50 from Terminal E, Level 2, Door E201, every 15 to 30 minutes. The local 102 Bush IAH costs $1.25 from Terminal C, Door C105."
   - q: "Which IAH lounges take Priority Pass?"
     a: "On 23 Nov 2026 Priority Pass listed the KLM Crown Lounge and the Air France Lounge in Terminal D, plus Minute Suites, Be Relax Spa, Landry's Seafood and Cadillac Mexican Kitchen & Tequila Bar."
+
+parkingRates:
+  sourceUrl: https://www.fly2houston.com/iah/parking/terminal-parking/
+  sourceLabel: Houston Airports terminal parking
+  note: "Terminal and valet rates include tax. ecopark is left out: Houston Airports' own pages
+    disagree ($9 or $10 uncovered, $11 or $12 covered), and the ecopark page lists no rate."
+  options:
+    - name: Terminal garages
+      perDay: 25
+    - name: Valet
+      perDay: 35
 ---
 
 ## Official IAH parking rates

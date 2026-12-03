@@ -1,0 +1,157 @@
+---
+import { formatMoney, quoteOption, sortQuotes, staySummary } from '../lib/parking-calc';
+import { groupByRegion } from '../lib/regions';
+import { withBase } from '../lib/url';
+import type { AirportTool } from '../lib/tool-airports';
+
+interface Props {
+  airports: AirportTool[];
+  mode: 'page' | 'widget';
+}
+const { airports, mode } = Astro.props;
+const widget = mode === 'widget';
+const airport = airports[0];
+const groups = groupByRegion(airports, (a) => a.country);
+const configId = widget ? `pc-config-${airport.id}` : 'pc-config-page';
+const initial = widget && airport.rates
+  ? sortQuotes(airport.rates.options.map((opt) => ({ opt, q: quoteOption(opt, 7, airport.currency) })))
+  : [];
+const lowest = initial.find((row) => row.q.driveUp != null);
+const money = (n: number) => (widget ? formatMoney(n, airport.currency) : '');
+const fullHref = widget ? `${withBase('tools/parking-cost-calculator/')}?airport=${airport.id}` : '';
+const leaveHref = widget ? `${withBase('tools/when-to-leave/')}?airport=${airport.id}` : withBase('tools/when-to-leave/');
+const payload = JSON.stringify({ mode, airports }).replace(/</g, '\\u003c');
+---
+<section class:list={['pc', widget && 'pc-widget']} data-parking-calc data-config={configId} aria-labelledby={widget ? 'pc-h' : undefined}>
+  {widget && <h2 id="pc-h">Parking cost for this trip</h2>}
+  <p class="pc-lead">
+    {widget
+      ? `Totals use only the ${airport.iata} rates published on this page. Nothing here is estimated.`
+      : 'Pick an airport and a trip length. Totals use only the rates published on that airport’s page. Nothing here is estimated.'}
+  </p>
+  <form class="tool-form" action="#parking-results" autocomplete="off">
+    {widget ? (
+      <input type="hidden" name="airport" value={airport.id} />
+    ) : (
+      <div class="tool-field">
+        <label for="pc-airport">Airport</label>
+        <select id="pc-airport" name="airport">
+          <option value="">Choose an airport…</option>
+          {groups.map((g) => (
+            <optgroup label={g.region}>
+              {g.items.map((a) => <option value={a.id}>{a.iata} · {a.city}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    )}
+
+    <fieldset class="tool-field">
+      <legend>How long is the car parked?</legend>
+      <div class="tool-choice cols-2">
+        <label><input type="radio" name="stay" value="days" checked /> Number of days</label>
+        <label><input type="radio" name="stay" value="dates" /> Trip dates</label>
+      </div>
+    </fieldset>
+
+    <div class="tool-field" data-days>
+      <label for={widget ? 'pc-days-w' : 'pc-days'}>Days</label>
+      <input id={widget ? 'pc-days-w' : 'pc-days'} name="days" type="number" inputmode="numeric" min="1" max="90" step="1" value="7" />
+      <p class="pc-hint" id="pc-days-hint">Each day is one published day or 24-hour period. 1 to 90.</p>
+    </div>
+
+    <div class="tool-dates" data-dates hidden>
+      <div class="tool-field">
+        <label for={widget ? 'pc-start-w' : 'pc-start'}>Departure date</label>
+        <input id={widget ? 'pc-start-w' : 'pc-start'} name="start" type="date" />
+      </div>
+      <div class="tool-field">
+        <label for={widget ? 'pc-end-w' : 'pc-end'}>Return date</label>
+        <input id={widget ? 'pc-end-w' : 'pc-end'} name="end" type="date" />
+      </div>
+      <div class="tool-field">
+        <label for={widget ? 'pc-start-time-w' : 'pc-start-time'}>Time you leave the car <span class="pc-optional">(optional)</span></label>
+        <input id={widget ? 'pc-start-time-w' : 'pc-start-time'} name="startTime" type="time" />
+      </div>
+      <div class="tool-field">
+        <label for={widget ? 'pc-end-time-w' : 'pc-end-time'}>Time you collect the car <span class="pc-optional">(optional)</span></label>
+        <input id={widget ? 'pc-end-time-w' : 'pc-end-time'} name="endTime" type="time" />
+      </div>
+      <p class="pc-hint">Without times, days are the return date minus the departure date. With both times, days = ceil(hours ÷ 24).</p>
+    </div>
+
+    <div class="tool-field">
+      <label for={widget ? 'pc-fare-w' : 'pc-fare'}>One-way rideshare fare {widget ? `(${airport.currency})` : ''}</label>
+      <input id={widget ? 'pc-fare-w' : 'pc-fare'} name="fare" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip" />
+      <p class="pc-hint">Type the one-way price from your own app. A round trip is twice that number. This tool never fills in a rideshare fare.</p>
+    </div>
+
+    <button class="btn btn-amber" type="submit">Update totals</button>
+  </form>
+  <p class="pc-error" data-error role="alert"></p>
+
+  <p class="callout pc-source">
+    <strong>Rates as published by the airport, check before you go.</strong>
+    <span data-source-detail>
+      {widget ? (
+        <>
+          {' '}Checked {airport.checked}.{' '}
+          {airport.rates && <a href={airport.rates.sourceUrl} rel="noopener" target="_blank">{airport.rates.sourceLabel}</a>}
+          {airport.rates ? '. ' : ' '}
+          <a href={airport.parkingHref}>Parking rates on this page</a>.
+        </>
+      ) : (
+        ' Choose an airport. The source link and the date we checked are shown with the totals.'
+      )}
+    </span>
+  </p>
+
+  <p id="parking-results" class="pc-live" data-live aria-live="polite">
+    {widget && airport.rates ? staySummary(7, initial.map((row) => ({ name: row.opt.name, q: row.q })), money) : widget && !airport.rates ? `${airport.iata} does not have a daily rate on this site that can be copied without guessing.` : ''}
+  </p>
+  <div data-results>
+    {widget && airport.rates && (
+      <>
+        <p class="pc-formula">7 days, as entered. Each day uses the published daily or 24-hour figure.</p>
+        {airport.rates.note && <p class="pc-note">{airport.rates.note}</p>}
+        <ol class="pc-results">
+          {initial.map((row) => (
+            <li class:list={['pc-card', row.opt.name === lowest?.opt.name && 'is-low']}>
+              <h3 class="pc-name">
+                {row.opt.name}
+                {row.opt.name === lowest?.opt.name && <span class="pc-badge">Lowest drive-up total</span>}
+              </h3>
+              {row.q.driveUp != null && (
+                <>
+                  <p class="pc-price">{money(row.q.driveUp)}</p>
+                  <p class="pc-kind">Drive-up or published total</p>
+                  <p class="pc-formula">{row.q.driveUpFormula}</p>
+                </>
+              )}
+              {row.q.fromPrice != null && (
+                <>
+                  <p class={row.q.driveUp == null ? 'pc-price' : 'pc-from'}>{row.q.driveUp == null ? 'From ' : 'Pre-book from '}{money(row.q.fromPrice)}</p>
+                  <p class="pc-formula">{row.q.fromFormula}</p>
+                </>
+              )}
+              {row.q.driveUp == null && row.q.fromPrice == null && <p class="pc-reason">{row.q.reason}</p>}
+              {row.opt.note && <p class="pc-note">{row.opt.note}</p>}
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+    {widget && !airport.rates && (
+      <p class="pc-empty">Use the <a href={airport.parkingHref}>parking section</a> and check the airport before you go. A “from” price that is not a daily rate is left out on purpose.</p>
+    )}
+  </div>
+  <p class="pc-links">
+    {widget && <a href={fullHref}>Open the full calculator</a>}
+    <a href={leaveHref}>When should I leave?</a>
+  </p>
+  <script type="application/json" id={configId} set:html={payload} />
+</section>
+<script>
+  import { mountParkingCalculators } from '../scripts/parking-calculator';
+  mountParkingCalculators();
+</script>

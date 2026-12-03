@@ -56,6 +56,21 @@ faq:
     a: "MTA Light Rail is $2.00 one way. The station is just outside the lower level of the terminal, next to Concourse E."
   - q: "Which BWI lounges take Priority Pass?"
     a: "On 25 Nov 2026 Priority Pass listed The Club BWI in Concourse D and Minute Suites (a rest suite) in Concourse C."
+
+parkingRates:
+  sourceUrl: https://bwiairport.com/to-from-bwi/parking/
+  sourceLabel: BWI parking
+  note: BWI says Long Term Parking is all-inclusive with no hidden fees. The other lot pages do not
+    say whether tax is included. The Hourly Garage daily figure is the $30 maximum.
+  options:
+    - name: Long Term Parking (Lots A and B)
+      perDay: 11
+    - name: Express Parking
+      perDay: 14
+    - name: Daily Garage
+      perDay: 16
+    - name: Hourly Garage
+      perDay: 30
 ---
 
 ## Official BWI parking rates

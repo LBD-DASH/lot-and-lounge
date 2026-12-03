@@ -40,6 +40,20 @@ faq:
     a: "The RTD A Line runs from the DEN Transit Center to Denver Union Station. RTD lists a $10 Airport Day Pass for standard fares. Discount fares include the airport at no extra charge."
   - q: "Which DEN lounges take Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed no lounges at DEN. It listed a restaurant voucher at Mercantile Dining and Provision and an experience at Golf DEN, both on Concourse A."
+
+parkingRates:
+  sourceUrl: https://www.flydenver.com/parking-and-transportation/parking-lots/
+  sourceLabel: DEN parking lots
+  options:
+    - name: Pikes Peak shuttle lot
+      perDay: 10
+    - name: West Economy / East Economy
+      perDay: 20
+    - name: West Garage / East Garage
+      perDay: 35
+    - name: Premium Reserve
+      perDay: 45
+      note: Reservation required.
 ---
 
 ## Official DEN parking rates

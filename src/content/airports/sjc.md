@@ -41,6 +41,23 @@ faq:
     a: "Take the free airport shuttle. It stops first at Terminal A, then Terminal B, and arrives every 7 to 10 minutes, 24 hours a day."
   - q: "What lounge is at SJC?"
     a: "The Club SJC, near Gate 15. Day passes are $60, and Priority Pass and LoungeKey members get access. Airline lounge memberships are not accepted."
+
+parkingRates:
+  sourceUrl: https://www.flysanjose.com/parking
+  sourceLabel: SJC parking
+  note: The daily figure is the published maximum. Hourly rates on the garages apply to the first day
+    only.
+  options:
+    - name: Economy Lot 1
+      perDay: 19
+    - name: Terminal A Garage (Hourly Lot 2)
+      perDay: 25
+    - name: Daily Lot 4
+      perDay: 31
+    - name: Hourly and Daily Lot 5
+      perDay: 31
+    - name: Terminal B Garage (Hourly Lot 3)
+      perDay: 41
 ---
 
 ## Official SJC parking rates

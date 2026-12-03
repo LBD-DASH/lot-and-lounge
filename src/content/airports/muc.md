@@ -44,6 +44,62 @@ faq:
     a: "The S1 and S8 run alternately every 10 minutes and take about 40 minutes to the main station. MVV's Airport-City-Day-Ticket, valid for unlimited journeys between the airport and the city centre on one day, is from €17.50."
   - q: "Which Munich lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed Airport Lounge World (Terminal 1 Pier) and Airport Lounge Europe (Terminal 1)."
+
+parkingRates:
+  sourceUrl: https://www.munich-airport.com/_b/0000000000000041700356bb6a4769a5/2026-tarif-bersicht-parken-englisch.pdf
+  sourceLabel: Munich Airport parking tariff
+  note: "Only the lengths printed on the tariff are priced: 1, 2, 3, 5, 7 and 14 days. The tariff also
+    lists an extra daily charge after day 15, but day 15 itself is not printed, so longer stays are
+    not priced. The online \"from\" price is the airport's starting price for a week."
+  options:
+    - name: Online booking
+      stays:
+        - days: 7
+          total: 59.99
+          from: true
+      note: The airport's "from" price. Not a quote for your dates.
+    - name: "Economy: P41, P43, P44, P50, P90"
+      stays:
+        - days: 1
+          total: 34
+        - days: 2
+          total: 55
+        - days: 3
+          total: 66
+        - days: 5
+          total: 88
+        - days: 7
+          total: 107
+        - days: 14
+          total: 160
+    - name: "Terminal: P1, P3, P4, P20"
+      stays:
+        - days: 1
+          total: 44
+        - days: 2
+          total: 88
+        - days: 3
+          total: 132
+        - days: 5
+          total: 220
+        - days: 7
+          total: 250
+        - days: 14
+          total: 337
+    - name: "Terminal: P5, P7, P26, P35"
+      stays:
+        - days: 1
+          total: 44
+        - days: 2
+          total: 88
+        - days: 3
+          total: 132
+        - days: 5
+          total: 220
+        - days: 7
+          total: 250
+        - days: 14
+          total: 337
 ---
 
 ## Official MUC parking rates

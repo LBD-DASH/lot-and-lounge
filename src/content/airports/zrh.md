@@ -42,6 +42,48 @@ faq:
     a: "Zürich Tourism says trains run every 5–10 minutes between about 5 am and midnight and take about 10 minutes to Zurich Main Station, and it lists a single trip at CHF 7. Tram line 10 takes about 35 minutes. Check ZVV for the current fare."
   - q: "Which Zurich lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed the Marhaba Lounge, two Aspire Lounges and the Primeclass Lounge, all in the Main Terminal."
+
+parkingRates:
+  sourceUrl: https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/parking-for-passengers
+  sourceLabel: Zurich Airport parking for passengers
+  note: Printed totals are used for 1, 2 and 4 days. From day 5 the extra-day rate on the tariff
+    matches the longer printed totals, including 14 days. Day 3 is not printed, so it is not priced.
+    The online rate is a weekly "from" price.
+  options:
+    - name: Online booking
+      stays:
+        - days: 7
+          total: 94
+          from: true
+      note: From CHF 94 a week. Not a quote for your dates.
+    - name: P6
+      stays:
+        - days: 1
+          total: 56
+        - days: 2
+          total: 87
+        - days: 4
+          total: 138
+      package:
+        minDays: 5
+        base: 157
+        each: 19
+      note: Day 5 is CHF 157, then CHF 19 per additional day. That reaches the printed CHF 195 for 7 days
+        and CHF 328 for 14 days.
+    - name: P1 / P2 / P3 / P4
+      stays:
+        - days: 1
+          total: 56
+        - days: 2
+          total: 99
+        - days: 4
+          total: 160
+      package:
+        minDays: 5
+        base: 189
+        each: 29
+      note: Day 5 is CHF 189, then CHF 29 per additional day. That reaches the printed CHF 247 for 7 days
+        and CHF 450 for 14 days.
 ---
 
 ## Official ZRH parking rates

@@ -42,6 +42,45 @@ faq:
     a: "ACSA's tariff sheet lists 0-20 minutes free in the pick-up areas, then R30 up to 40 minutes and R60 up to 60 minutes. For the Parkade 2 South Level 2 pick-up area, ACSA's notice gives 30 free minutes, then R30 up to 60 minutes and R60 up to 120 minutes."
   - q: "Which O.R. Tambo lounges are on Priority Pass?"
     a: "On 19 Nov 2026 Priority Pass listed the Bidvest Premier Lounge (in both terminals), ORT Sky Lounge (Domestic Terminal B), and the Aspire, Shongololo and Mashonzha lounges (International Terminal A)."
+
+parkingRates:
+  sourceUrl: https://www.airports.co.za/Documents/ParkingTariffs.pdf
+  sourceLabel: ACSA ORTIA parking tariffs
+  note: "Multi-day totals follow the page: the 12–24 hour charge, then the published per-12-hour rate.
+    MSP2 long stay is priced the way ACSA prints it, including a 0–3 day band that costs more than 4
+    days."
+  options:
+    - name: Pre-booked, 5 or more days ahead
+      perDay: 72
+    - name: MSP2 long stay (Level -1)
+      perDay: 72
+      stays:
+        - days: 1
+          total: 540
+        - days: 2
+          total: 540
+        - days: 3
+          total: 540
+      note: 0–3 days are printed as R540. From 4 days the sheet uses R72 per 24 hours (4 × R72, 5 × R72,
+        and so on).
+    - name: MSP2
+      perDay: 180
+      note: R180 for 12–24 hours, then R90 per 12 hours, which is R180 per extra day.
+    - name: Basements or MSP1
+      perDay: 220
+      note: R220 for 12–24 hours, then R110 per 12 hours, which is R220 per extra day.
+    - name: Parkade 2 South levels 3 and 4
+      bands:
+        - through: 1
+          each: 210
+        - each: 220
+      note: "ACSA's parking-calculator notice: R210 for 12–24 hours, then R110 per 12 hours."
+    - name: Pre-booked area without a booking
+      bands:
+        - through: 1
+          each: 180
+        - each: 360
+      note: R180 for the first 24 hours and R180 per 12 hours after that.
 ---
 
 ## Where to park at O.R. Tambo

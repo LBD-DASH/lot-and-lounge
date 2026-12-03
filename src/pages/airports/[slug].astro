@@ -7,7 +7,9 @@ import Icon from '../../components/Icon.astro';
 import { absUrl, withBase, SITE_NAME } from '../../lib/url';
 import { regionOf, regionSlug } from '../../lib/regions';
 import GuideCard from '../../components/GuideCard.astro';
+import ParkingCalculator from '../../components/ParkingCalculator.astro';
 import { guidesFor } from '../../lib/guides';
+import type { AirportTool } from '../../lib/tool-airports';
 
 export async function getStaticPaths() {
   const airports = await getCollection('airports');
@@ -52,6 +54,19 @@ const jsonLd = [
 const toc = headings.filter((h) => h.depth === 2);
 const region = regionOf(d.country);
 const related = guidesFor(await getCollection('guides'), entry.id).slice(0, 4);
+const parkingHeading = headings.find((h) => h.depth === 2 && /park/i.test(h.text));
+const toolAirport: AirportTool = {
+  id: entry.id,
+  iata: d.iata,
+  airportName: d.airportName,
+  city: d.city,
+  country: d.country,
+  currency: d.currency,
+  checked: d.lastChecked,
+  pageHref: withBase(path),
+  parkingHref: `#${parkingHeading?.slug ?? 'faq-h'}`,
+  rates: d.parkingRates ?? null,
+};
 ---
 <Base title={d.title} description={d.description} path={path} jsonLd={jsonLd} ogType="article">
   <header class="ap-hero">
@@ -96,6 +111,7 @@ const related = guidesFor(await getCollection('guides'), entry.id).slice(0, 4);
             <div class="small muted">(<a href={d.cheapestOfficial.sourceUrl} rel="noopener" target="_blank">official source</a>, checked {d.lastChecked}).</div>
           </div>
         </div>
+        <ParkingCalculator mode="widget" airports={[toolAirport]} />
         <div class="prose"><Content /></div>
 
         <PartnerBox keys={d.partners} airport={d.iata} />

@@ -42,6 +42,32 @@ faq:
     a: "Yes. It runs 24 hours a day between the 44th St/Washington Valley Metro Rail station, East Economy parking, Terminals 3 and 4, 24th Street economy parking and the Rental Car Center. Sky Harbor says daytime waits average about 3.5 to 7 minutes."
   - q: "Which Phoenix airport lounges take Priority Pass?"
     a: "On 23 Nov 2026 Priority Pass listed one PHX lounge: Escape Lounges in Terminal 3. Sky Harbor says the Terminal 3 Escape Lounge accepts Priority Pass (Terminal 3 only)."
+
+parkingRates:
+  sourceUrl: https://www.skyharbor.com/parking/parking-rates-directions/
+  sourceLabel: Sky Harbor parking rates
+  note: The maximum per 24 hours. Online booked prices are not printed on the rates page. West Economy
+    Park & Walk is seasonal.
+  options:
+    - name: West Economy Park & Walk
+      perDay: 10
+      note: Seasonal. Check that it is open.
+    - name: East Economy Lot
+      perDay: 16
+    - name: 24th Street Station
+      perDay: 16
+    - name: West Economy Garage
+      perDay: 19
+    - name: East Economy Garages A and B
+      perDay: 19
+    - name: Terminal 3 Garage
+      perDay: 33
+    - name: Terminal 4 Garage
+      perDay: 33
+    - name: Premium Parking
+      perDay: 37
+    - name: Valet Parking
+      perDay: 43
 ---
 
 ## Official PHX parking rates

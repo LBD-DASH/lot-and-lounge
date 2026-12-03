@@ -37,6 +37,18 @@ faq:
     a: "Yes, Tampa International Airport offers free electric vehicle charging stations at most airport parking facilities."
   - q: "Which lounges are available at TPA?"
     a: "TPA features the American Airlines Admirals Club in Airside F and the Delta Sky Club in Airside E."
+
+parkingRates:
+  sourceUrl: https://www.tampaairport.com/parking
+  sourceLabel: Tampa International Airport parking
+  note: TPA says all three maximums include tax.
+  options:
+    - name: Economy Parking
+      perDay: 22
+    - name: Long Term Garage
+      perDay: 26
+    - name: Short Term Garage
+      perDay: 32
 ---
 
 ## Official TPA parking rates

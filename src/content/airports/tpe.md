@@ -36,6 +36,16 @@ faq:
     a: "NT$160 one way, on both express and commuter trains. The airport lists express trains taking 35 minutes from Taipei Main Station to Terminal 1 and 39 minutes to Terminal 2."
   - q: "Which lounges at Taoyuan Airport can anyone pay to use?"
     a: "Plaza Premium has four TPE lounges: The Terroir (Zone A) and The Crest (Zone A1) in Terminal 2, and The Jade (Zone C) and The Blossom (Zone D) in Terminal 1. Plaza Premium shows paid entry at The Terroir from TWD 1,500."
+
+parkingRates:
+  sourceUrl: https://www.taoyuan-airport.com/parking?lang=en
+  sourceLabel: Taoyuan Airport parking fees
+  note: The daily maximum. Shorter stays use the hourly rows.
+  options:
+    - name: Small vehicles
+      perDay: 490
+    - name: Large vehicles
+      perDay: 980
 ---
 
 ## Where to park at Taoyuan Airport

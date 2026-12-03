@@ -45,6 +45,22 @@ faq:
     a: "American Airlines lists its Admirals Club inside security across from Gate 22, and American Express lists the Delta Sky Club near Gate 4. Priority Pass lists no experiences at AUS."
   - q: "How do I get to public transit at AUS?"
     a: "Passengers traveling to Austin-Bergstrom International Airport can take Capital Metro's high-frequency Route 20."
+
+parkingRates:
+  sourceUrl: https://www.abiaparking.com/
+  sourceLabel: ABIA Parking
+  note: The daily figure is the published maximum per 24 hours. A shorter stay can cost the hourly
+    rate instead.
+  options:
+    - name: Economy Parking
+      perDay: 14
+    - name: H Lot / Overflow Parking
+      perDay: 14
+      note: Overflow only. The hourly rate is not listed.
+    - name: Blue Garage
+      perDay: 26
+    - name: Red Garage
+      perDay: 35
 ---
 
 ## Official AUS parking rates

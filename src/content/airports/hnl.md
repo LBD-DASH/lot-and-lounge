@@ -39,6 +39,16 @@ faq:
     a: "Priority Pass lists the Premier Club in Terminal 1 and the I.A.S.S Hawaii Lounge in Terminal 2."
   - q: "How do I get to HNL via public transit?"
     a: "Honolulu's Skyline rail system and TheBus serve the airport at the Lelepaua Station, located between the International Parking Garage and Terminal 2 Parking Garage."
+
+parkingRates:
+  sourceUrl: https://airports.hawaii.gov/hnl/getting-to-from/parking/
+  sourceLabel: HNL parking
+  note: HNL publishes $29 for 8 or more hours. The week total on this site assumes that rate for each
+    day, and this tool uses the same figure.
+  options:
+    - name: Terminal 1, Terminal 2 or International garage
+      perDay: 29
+      note: Published 8+ hour rate, applied to each day the same way as the 7-day total on this page.
 ---
 
 ## Official HNL parking rates

@@ -38,6 +38,25 @@ faq:
     a: "The Q70 LaGuardia Link is free, serving Terminals B and C to Jackson Heights-Roosevelt Ave, 74 St-Broadway, and Woodside. The airport page doesn't state other bus or subway fares, so check the MTA."
   - q: "Which LaGuardia lounges take Priority Pass?"
     a: "On 23 Nov 2026 Priority Pass listed no lounge at LGA, only Be Relax Spa in Terminal B. The airport notes the Chase Sapphire Lounge admits certain Chase cardmembers who activated their Priority Pass membership."
+
+parkingRates:
+  sourceUrl: https://www.laguardiaairport.com/transportation/airport-parking
+  sourceLabel: LaGuardia airport parking
+  note: Drive-up totals use the 24-hour maximum. Pre-book figures are "as low as" daily rates, not a
+    quote for your dates. Economy has no drive-up rate.
+  options:
+    - name: Prepaid Economy Parking
+      prebookFromPerDay: 40
+      note: No drive-up rate is published.
+    - name: Terminal A Parking
+      perDay: 75
+      prebookFromPerDay: 50
+    - name: Terminal B Parking
+      perDay: 80
+      prebookFromPerDay: 55
+    - name: Terminal C Parking
+      perDay: 89
+      prebookFromPerDay: 60
 ---
 
 ## Official LGA parking rates

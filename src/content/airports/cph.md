@@ -46,6 +46,53 @@ faq:
     a: "The Copenhagen Metro says a ticket between the city centre and the airport costs 30 kr and is valid for 1 hour 30 minutes. The M2 (yellow line) leaves from Terminal 3 and runs 24/7."
   - q: "Which Copenhagen lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed Aspire Lounge and Carlsberg Aviator Lounge (Terminal 2) and Pearl Lounge (Terminal 3). Copenhagen Airport's page for that last lounge now calls it the Eventyr Lounge, after passport control towards gates C26–C28."
+
+parkingRates:
+  sourceUrl: https://www.cph.dk/en/parking-transport/prices-products
+  sourceLabel: Copenhagen Airport parking prices
+  note: Online prices are the airport's per-week "from" rates and are only applied to a 7-day stay.
+    Standard+ and Direct also publish a daily rate and a weekly total.
+  options:
+    - name: Budget P19, online
+      stays:
+        - days: 7
+          total: 499
+          from: true
+      note: Online only, minimum 4 days. 499 DKK per week is the published from-price for P19.
+    - name: Budget P17, online
+      stays:
+        - days: 7
+          total: 549
+          from: true
+      note: Online only, minimum 4 days.
+    - name: Budget P15, online
+      stays:
+        - days: 7
+          total: 599
+          from: true
+      note: Online only, minimum 4 days.
+    - name: Standard P11 or P12, online
+      stays:
+        - days: 7
+          total: 899
+          from: true
+      note: Online only. 899 DKK per week.
+    - name: Standard P1, online
+      stays:
+        - days: 7
+          total: 1199
+          from: true
+      note: Online only. 1,199 DKK per week.
+    - name: Standard+ without a booking
+      perDay: 325
+      weekTotal: 1625
+      note: 325 DKK per day and 1,625 DKK per week. A 7-day stay uses the weekly total. Any other length
+        uses the daily rate.
+    - name: Direct without a booking
+      perDay: 375
+      weekTotal: 2250
+      note: 375 DKK per day and 2,250 DKK per week. A 7-day stay uses the weekly total. Any other length
+        uses the daily rate.
 ---
 
 ## Official CPH parking rates

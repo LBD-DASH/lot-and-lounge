@@ -34,6 +34,26 @@ faq:
     a: "It's free between terminals, parking, hotel shuttles and rental cars. To or from Newark Liberty International Airport Train Station (NJ Transit and Amtrak) it's $8.75 one way unless included in your rail ticket. PATH is a separate fare."
   - q: "Which Newark lounges take Priority Pass?"
     a: "None. On 22 Nov 2026 Priority Pass listed no lounges at EWR, only Minute Suites in Terminal C and Be Relax Spa in Terminal A."
+
+parkingRates:
+  sourceUrl: https://www.newarkairport.com/transportation/airport-parking
+  sourceLabel: Newark Liberty airport parking
+  note: Drive-up totals use the 24-hour maximum. Pre-book figures are the airport's "as low as" daily
+    rates, not a quote for your dates. P6's table lists the first 24 hours; the week total uses that
+    $35 maximum.
+  options:
+    - name: P6 Economy Parking
+      perDay: 35
+      prebookFromPerDay: 30
+    - name: P4 Daily Parking
+      perDay: 60
+      prebookFromPerDay: 40
+    - name: Terminal A Short-Term
+      perDay: 65
+      prebookFromPerDay: 50
+    - name: Terminals B and C Short-Term
+      perDay: 70
+      prebookFromPerDay: 50
 ---
 
 ## Official EWR parking rates

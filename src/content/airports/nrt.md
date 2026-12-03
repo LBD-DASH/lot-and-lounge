@@ -36,6 +36,25 @@ faq:
     a: "¥2,470 one way for adults (¥1,240 child), or ¥2,465 if you tap in with an IC card such as Suica or PASMO. The fare is the same to Nippori (Keisei, checked 20 Nov 2026)."
   - q: "Are there lounges in Narita Terminal 3?"
     a: "Narita says there are no card company lounges in Terminal 3 and asks passengers to use the Terminal 2 facilities. Its airline lounge list also shows none in Terminal 3."
+
+parkingRates:
+  sourceUrl: https://www.narita-airport.jp/en/access/parking/fee-simulation/
+  sourceLabel: Narita parking charges
+  note: Days 1–5 use the published 24-hour cap. From day 6 the airport's formula is the 120-hour total
+    plus ¥1,000 per 24 hours.
+  options:
+    - name: P-3 or P-5
+      bands:
+        - through: 5
+          each: 1570
+        - each: 1000
+      note: ¥1,570 per 24 hours through 120 hours (¥7,850), then ¥1,000 per 24 hours.
+    - name: P-1 or P-2 (and cargo area)
+      bands:
+        - through: 5
+          each: 2100
+        - each: 1000
+      note: ¥2,100 per 24 hours through 120 hours (¥10,500), then ¥1,000 per 24 hours.
 ---
 
 ## Where to park at Narita

@@ -36,6 +36,31 @@ faq:
     a: "$12.75 one way between LAX and Union Station or Van Nuys. Up to two children under 5 ride free with each paying adult. Van Nuys FlyAway parking is $1 an hour up to $6 a day."
   - q: "Can I park at LAX for more than 30 days?"
     a: "LAX says vehicles parked over 30 days may be impounded. You can request an extension from ABM on 310-646-2911."
+
+parkingRates:
+  sourceUrl: https://www.flylax.com/parking-at-lax
+  sourceLabel: LAX parking
+  note: On-airport totals use the maximum per 24 hours. Metro and FlyAway rows are the published
+    parking rates only. The transit fare is not included.
+  options:
+    - name: Metro park-and-ride
+      perDay: 3
+      note: LA Metro lists $3 a day at Aviation/LAX, Hawthorne/Lennox, Crenshaw/Expo and Fairview Heights.
+        The Metro fare ($1.75) is not included.
+    - name: Van Nuys FlyAway parking
+      perDay: 6
+      note: Parking for FlyAway riders, up to $6 a day. The FlyAway fare ($12.75 one way) is not included.
+    - name: LAX Budget
+      perDay: 20
+    - name: LAX Economy
+      perDay: 35
+    - name: Central Terminal Area garages, General
+      perDay: 60
+    - name: CTA Premium
+      perDay: 70
+    - name: CTA Valet
+      perDay: 75
+      note: 24-hour minimum. $75 per 24 hours.
 ---
 
 ## Official LAX parking rates

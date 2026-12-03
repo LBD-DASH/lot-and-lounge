@@ -35,6 +35,20 @@ faq:
     a: "Yes. On 25 Nov 2026 Priority Pass listed Escape Lounges in Terminal 1, open 04:00 - 21:00."
   - q: "How often do shuttle buses run from the Economy Lot?"
     a: "Free shuttle buses leave 7 Economy Lot stops every 15-20 minutes. Between 2:00 and 5:00 a.m. the shuttle is on demand by phone (510-563-3890)."
+
+parkingRates:
+  sourceUrl: https://www.oaklandairport.com/park/book-parking/
+  sourceLabel: Oakland airport parking
+  note: The daily figure is the published maximum per 24 hours.
+  options:
+    - name: Economy
+      perDay: 18
+    - name: Daily
+      perDay: 26
+    - name: Hourly
+      perDay: 36
+    - name: Premier
+      perDay: 40
 ---
 
 ## Official OAK parking rates

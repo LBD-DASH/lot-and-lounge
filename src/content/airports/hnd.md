@@ -42,6 +42,25 @@ faq:
     a: "On Keikyu, ¥330 with a paper ticket or ¥327 with an IC card such as Suica or PASMO (Keikyu fare table for Haneda Airport Terminal 3 station)."
   - q: "Which Haneda lounges take Priority Pass?"
     a: "Haneda's own lounge page lists Priority Pass at SKY LOUNGE SOUTH (Terminal 3, 3F) and at TIAT LOUNGE (Terminal 3, 4F), where Priority Pass entry is only from 1:00 to 5:00 AM. It also mentions Priority Pass at POWER LOUNGE PREMIUM (Terminal 2 international area). Confirm on Priority Pass before you go."
+
+parkingRates:
+  sourceUrl: https://www.tokyo-haneda.com/en/access/parking/index.html
+  sourceLabel: Haneda parking fees
+  note: The daily cap is used for each 24-hour period. P1–P4 and P5 use the same caps. A reservation
+    fee is extra and is not included.
+  options:
+    - name: Any lot, regular period
+      bands:
+        - through: 3
+          each: 2800
+        - each: 2000
+      note: Cap ¥2,800 for each of the first 3 days, then ¥2,000 per 24 hours.
+    - name: Any lot, crowded period
+      bands:
+        - through: 3
+          each: 3400
+        - each: 2400
+      note: Crowded cap ¥3,400 for each of the first 3 days, then ¥2,400 per 24 hours.
 ---
 
 ## Where to park at Haneda

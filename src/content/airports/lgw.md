@@ -34,6 +34,25 @@ faq:
     a: "Gatwick says the Gatwick Express runs non-stop to London Victoria twice an hour and takes about 30 minutes, and that booking online in advance with Gatwick Express saves 10%. The train station is at the South Terminal."
   - q: "Which Gatwick lounges are on Priority Pass?"
     a: "On 20 Nov 2026 Priority Pass listed No1 Lounge, My Lounge, Clubrooms (additional fee) and Plaza Premium Lounge in the North Terminal, and No1 Lounge, My Lounge, Club Aspire Lounge and Clubrooms (additional fee) in the South Terminal."
+
+parkingRates:
+  sourceUrl: https://www.gatwickairport.com/parking/roll-up-car-park-prices.html
+  sourceLabel: Gatwick roll-up car park prices
+  note: Roll-up rates. Mid Stay and Valet are pre-book only and have no printed daily rate, so they
+    are not priced.
+  options:
+    - name: Long Stay
+      bands:
+        - through: 1
+          each: 38
+        - each: 32
+      note: £38 for 2–24 hours, then £32 each extra day.
+    - name: Short Stay
+      perDay: 70
+      note: £70 to 24 hours, then £70 each extra day.
+    - name: Premium Short Stay
+      perDay: 87.5
+      note: £87.50 for 12–24 hours, then £87.50 each extra day.
 ---
 
 ## Official LGW parking rates
