@@ -127,6 +127,12 @@ const CHECKS = {
   },
   iah: { 'Terminal garages': { 7: [175, null] }, Valet: { 7: [245, null] } },
   icn: { 'Long-term, including T1 Parking Tower': { 7: [63000, null] }, Reserved: { 7: [63000, null] }, 'Short-term': { 7: [168000, null] } },
+  ind: {
+    'Economy Parking': { 7: [63, null] },
+    'Park & Walk': { 7: [98, null] },
+    'Terminal Garage (daily)': { 7: [161, null] },
+    Valet: { 7: [224, null] },
+  },
   jfk: {
     'Long-Term Lot': { 7: [315, 245] },
     'Federal Circle Station Lot': { 7: [null, 315] },
@@ -216,6 +222,12 @@ const CHECKS = {
     'Garage (upper levels)': { 7: [224, null] },
     'Short-Term (ground level)': { 1: [54, null], 7: [null, null] },
   },
+  pit: {
+    'Shuttle Lot': { 7: [84, 56] },
+    'Terminal Lot': { 7: [196, 126] },
+    'Terminal Garage': { 7: [266, 196] },
+    'PIT Executive': { 7: [null, 245] },
+  },
   phx: {
     'West Economy Park & Walk': { 7: [70, null] },
     'East Economy Lot': { 7: [112, null] },
@@ -226,6 +238,12 @@ const CHECKS = {
     'Terminal 4 Garage': { 7: [231, null] },
     'Premium Parking': { 7: [259, null] },
     'Valet Parking': { 7: [301, null] },
+  },
+  rdu: {
+    'ParkRDU Economy': { 7: [101.5, null] },
+    'ParkRDU Express': { 7: [129.5, null] },
+    'ParkRDU Central': { 7: [161, null] },
+    'ParkRDU Premier': { 7: [241.5, null] },
   },
   san: { 'Terminal 1 Parking Plaza': { 7: [280, null] }, 'Terminal 2 Parking Plaza': { 7: [280, null] }, 'Valet Parking': { 7: [420, null] } },
   sea: { 'General Parking': { 1: [37, null], 7: [222, null], 8: [296, null] }, 'Reserved Parking': { 7: [329, null] } },

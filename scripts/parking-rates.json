@@ -292,6 +292,17 @@
         {"name": "Valet", "perDay": 35}
       ]
     },
+    "ind": {
+      "sourceUrl": "https://www.ind.com/parking",
+      "sourceLabel": "IND parking",
+      "note": "Walk-up daily rates. The page does not say whether tax is included. IND does not take reservations. Hourly parking is $2 per half hour with no daily maximum in the table, so it is not priced.",
+      "options": [
+        {"name": "Economy Parking", "perDay": 9},
+        {"name": "Park & Walk", "perDay": 14},
+        {"name": "Terminal Garage (daily)", "perDay": 23},
+        {"name": "Valet", "perDay": 32}
+      ]
+    },
     "icn": {
       "sourceUrl": "https://www.airport.kr/ap_en/1497/subview.do",
       "sourceLabel": "Incheon airport parking fees",
@@ -503,6 +514,17 @@
         {"name": "Short-Term (ground level)", "stays": [{"days": 1, "total": 54}], "note": "Up to 24 hours is $54. PHL says Short-Term does not allow overnight parking, so longer stays are not priced."}
       ]
     },
+    "pit": {
+      "sourceUrl": "https://flypittsburgh.com/pittsburgh-international-airport/parking/",
+      "sourceLabel": "Fly Pittsburgh parking",
+      "note": "Posted rates exclude 11.5% tax. Reserved figures are the airport's \"as low as\" rates for a booking at least 7 days ahead, not a quote for your dates.",
+      "options": [
+        {"name": "Shuttle Lot", "perDay": 12, "prebookFromPerDay": 8},
+        {"name": "Terminal Lot", "perDay": 28, "prebookFromPerDay": 18},
+        {"name": "Terminal Garage", "perDay": 38, "prebookFromPerDay": 28},
+        {"name": "PIT Executive", "prebookFromPerDay": 35, "note": "Reservation only. No drive-up rate is published."}
+      ]
+    },
     "phx": {
       "sourceUrl": "https://www.skyharbor.com/parking/parking-rates-directions/",
       "sourceLabel": "Sky Harbor parking rates",
@@ -517,6 +539,17 @@
         {"name": "Terminal 4 Garage", "perDay": 33},
         {"name": "Premium Parking", "perDay": 37},
         {"name": "Valet Parking", "perDay": 43}
+      ]
+    },
+    "rdu": {
+      "sourceUrl": "https://www.rdu.com/parking",
+      "sourceLabel": "RDU parking information",
+      "note": "The page does not say whether tax is included. The day you enter is also listed by the hour for up to 3 hours. The week total on this page uses the full daily rate for every day, and this tool does the same.",
+      "options": [
+        {"name": "ParkRDU Economy", "perDay": 14.5},
+        {"name": "ParkRDU Express", "perDay": 18.5},
+        {"name": "ParkRDU Central", "perDay": 23},
+        {"name": "ParkRDU Premier", "perDay": 34.5}
       ]
     },
     "san": {
