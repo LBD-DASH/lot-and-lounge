@@ -1,0 +1,19 @@
+{
+  "_readme": [
+    "README: How to add a verified deal",
+    "",
+    "Only add a deal after you have opened the source page and confirmed the offer is still published. Copy the facts from that page. Do not estimate a rate, and do not paste an affiliate link.",
+    "",
+    "Put each deal in the \"deals\" array. Every item needs:",
+    "- airport: IATA code of an airport that already has a page in src/content/airports (for example \"JFK\")",
+    "- title: short name of the offer",
+    "- description: what the reader gets, using only facts from the source",
+    "- url: https link to the page you checked",
+    "- source: who published the offer",
+    "- checked: the date you verified it, as YYYY-MM-DD",
+    "",
+    "Leave \"deals\" as an empty array when nothing is verified. The holiday guide renders no Deals section while that array is empty.",
+    "A bare JSON array of deal objects is also valid. An empty array publishes nothing."
+  ],
+  "deals": []
+}

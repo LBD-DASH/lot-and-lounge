@@ -457,4 +457,25 @@ details p{margin:0;padding:0 1.1rem 1rem;color:#33415c}
 .cl-list{list-style:none;padding:0;margin:.2rem 0 0}.cl-list li{padding:.2rem 0;border-bottom:1px dashed var(--line)}.cl-list li:last-child{border-bottom:0}
 .btn-ghost{background:var(--card);color:var(--ink-900);border:1px solid var(--line-2);box-shadow:var(--sh-1)}.btn-ghost:hover{border-color:var(--amber-500);background:var(--amber-100);color:var(--ink-900)}
 @media(min-width:48rem){.steps.cl-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:34rem){.site-header .brand{white-space:nowrap;font-size:1.1rem;gap:.5rem}.site-header .brand .logo-mark{width:30px;height:30px}.site-nav a{padding:.45rem .55rem}}
+@media(max-width:40rem){
+  .site-header .wrap{flex-wrap:wrap;align-items:center;row-gap:.15rem;padding-top:.55rem;padding-bottom:.55rem}
+  .site-nav{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:34rem){.site-header .brand{white-space:nowrap;font-size:1.1rem;gap:.5rem}.site-header .brand .logo-mark{width:30px;height:30px}.site-nav a{padding:.45rem .55rem}.site-nav{justify-content:flex-start}}
+
+/* holiday hub */
+.hero-facts a{color:#fff;font-weight:600}
+.hero-facts a:hover{color:var(--amber-500)}
+.site-nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.1)}
+.holiday{padding-top:var(--s-6);padding-bottom:var(--s-4);min-width:0}
+.holiday-jump{margin:0 0 var(--s-5)}
+.holiday-sub{display:block;font-weight:400}
+.prose td.rate{font-weight:700;color:var(--ink-900)}
+.prose caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:var(--fs-sm);font-weight:400;padding:.75rem .85rem .15rem}
+.guide-flag{display:inline-flex;align-items:center;margin:.2rem 0 .8rem;font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-900);background:var(--amber-100);border:1px solid #f1d9a6;border-radius:var(--r-pill);padding:.2rem .7rem}
+.callout p{margin:0}
+.deal-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.75rem}
+.deal-list > li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:1rem 1.1rem;box-shadow:var(--sh-1)}
+.deal-list h3{margin:.1rem 0 .35rem}
+.deal-list h3::before{display:none}
+.deal-list p{margin:.35rem 0 0}
