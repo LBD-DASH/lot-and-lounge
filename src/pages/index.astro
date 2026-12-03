@@ -62,6 +62,7 @@ const latestPretty = latest.toLocaleDateString('en-GB', { day: 'numeric', month:
           <li><Icon name="pin" size={16} /> {airports.length} airports · {countries} {countries === 1 ? 'country' : 'countries'}</li>
           <li><Icon name="calendar" size={16} /> Prices checked {latestPretty}</li>
           <li><Icon name="link" size={16} /> Every source linked</li>
+          <li><Icon name="ticket" size={16} /> <a href={withBase('holiday-airport-guide/')}>Holiday Airport Survival Guide 2026</a></li>
         </ul>
       </div>
       <div class="hero-art">
@@ -201,7 +202,7 @@ const latestPretty = latest.toLocaleDateString('en-GB', { day: 'numeric', month:
           <div class="section-head" style="margin-bottom:0">
             <span class="eyebrow">Guides</span>
             <h2 id="guides-h">Beyond one airport: the questions people actually search</h2>
-            <p>Cheapest lots, lounges without status, and whether the train beats the car park. Built from the same dated sources.</p>
+            <p>Cheapest lots, lounges without status, and whether the train beats the car park. Built from the same dated sources. For peak days, see the <a href={withBase('holiday-airport-guide/')}>Holiday Airport Survival Guide 2026</a>.</p>
           </div>
           <a class="btn btn-ghost" href={withBase('guides/')}>All {guides.length} guides <Icon name="arrow" size={18} /></a>
         </div>

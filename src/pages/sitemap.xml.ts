@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { absUrl } from '../lib/url';
+import { holidayLastMod } from '../lib/holiday';
 
 export const GET: APIRoute = async ({ site }) => {
   const airports = await getCollection('airports');
@@ -10,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   const day = (d: Date) => d.toISOString().slice(0, 10);
   const urls = [
     { loc: absUrl('', site), lastmod: day(latest) },
+    { loc: absUrl('holiday-airport-guide/', site), lastmod: holidayLastMod(airports.map((a) => a.data.lastUpdated)) },
     ...airports.map((a) => ({ loc: absUrl(`airports/${a.id}/`, site), lastmod: day(a.data.lastUpdated) })),
     { loc: absUrl('guides/', site), lastmod: day(latestGuide) },
     ...guides.map((g) => ({ loc: absUrl(`guides/${g.id}/`, site), lastmod: day(g.data.lastUpdated) })),

@@ -5,7 +5,7 @@ import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
-import { absUrl, SITE_NAME } from '../../lib/url';
+import { absUrl, withBase, SITE_NAME } from '../../lib/url';
 import { TOPIC_ORDER, TOPIC_ICON, topicSlug, sortGuides } from '../../lib/guides';
 
 const guides = sortGuides(await getCollection('guides'));
@@ -31,7 +31,7 @@ const jsonLd = [
     <div class="g-intro">
       <p class="lede">
         Every guide is built from the same dated, official sources as our airport pages. No guessed prices, no invented lounges,
-        and no credit-card pitches.
+        and no credit-card pitches. For peak holiday travel, the <a href={withBase('holiday-airport-guide/')}>Holiday Airport Survival Guide 2026</a> puts every airport’s cheapest published parking rate in one table.
       </p>
       <nav class="region-nav" aria-label="Guide topics">
         {groups.map((g) => (

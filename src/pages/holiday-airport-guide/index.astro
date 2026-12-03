@@ -1,0 +1,314 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import ChecklistCta from '../../components/ChecklistCta.astro';
+import { absUrl, withBase, SITE_NAME } from '../../lib/url';
+import { formatIsoDate, holidayLastMod, HOLIDAY_GUIDE_PUBLISHED, loadDeals, publishedParking } from '../../lib/holiday';
+
+const title = 'Holiday Airport Survival Guide 2026: parking, lounges and timing';
+const description =
+  "Every airport's cheapest published parking rate, how to book ahead for peak days, lounge access options, and general timing tips for holiday travel in 2026.";
+const path = 'holiday-airport-guide/';
+const url = absUrl(path, Astro.site);
+
+const airports = (await getCollection('airports')).sort(
+  (a, b) => a.data.city.localeCompare(b.data.city, 'en') || a.data.iata.localeCompare(b.data.iata),
+);
+const rows = airports.map((a) => ({
+  id: a.id,
+  iata: a.data.iata,
+  name: a.data.airportName,
+  city: a.data.city,
+  country: a.data.country,
+  checked: a.data.lastChecked,
+  rate: publishedParking(a.data.cheapestOfficial),
+}));
+const withRate = rows.filter((r) => r.rate).length;
+const modified = holidayLastMod(airports.map((a) => a.data.lastUpdated));
+const modifiedPretty = formatIsoDate(modified);
+const publishedPretty = formatIsoDate(HOLIDAY_GUIDE_PUBLISHED);
+
+const airportByIata = new Map(airports.map((a) => [a.data.iata.toUpperCase(), a]));
+const deals = loadDeals().map((deal) => {
+  const match = airportByIata.get(deal.airport.toUpperCase());
+  return { ...deal, airportHref: match ? withBase(`airports/${match.id}/`) : null, checkedPretty: formatIsoDate(deal.checked) };
+});
+
+const guideOrder = [
+  'is-prebooking-airport-parking-cheaper',
+  'lounge-access-on-a-budget',
+  'priority-pass-us-airports',
+  'park-or-train-to-the-airport',
+  'dublin-airport-holiday-blue-vs-express-red',
+];
+const guides = await getCollection('guides');
+const related = guideOrder
+  .map((id) => guides.find((g) => g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const faqs = [
+  {
+    q: 'Where do the parking rates in this table come from?',
+    a: 'Each rate is the cheapest official parking option already published on that airport’s Lot & Lounge page, copied unchanged. We do not estimate a holiday price, convert currencies, or fill a gap. If a page has no structured rate, the option and rate cells are left blank. Open the airport page for the official source and the date the rate was checked.',
+  },
+  {
+    q: 'Should I book airport parking before a peak holiday trip?',
+    a: 'Book ahead when you need a space held, then compare the live quote with the drive-up rate on the airport page. At some airports the published pre-book rate is lower. At others a reservation costs more than driving up, because you are paying to hold a space. Our prebooking guide compares official prices at the airports it lists. Your quote still depends on the airport and your dates. This booking advice is general guidance.',
+  },
+  {
+    q: 'How can I get into an airport lounge without a premium ticket?',
+    a: 'The usual options are a day pass or other pay-per-visit entry, a lounge membership such as Priority Pass, and access that comes with an airline ticket or status. What exists depends on the terminal. This page does not list lounge prices. The airport page and our lounge guides quote only what their sources published on the date those pages were checked.',
+  },
+  {
+    q: 'How early should I arrive on a peak holiday travel day?',
+    a: 'This is general guidance, not a rule from one airport. Leave more time than you would on a quiet day for the road, parking and security, and follow the arrival time your airline publishes for that flight. Lounge access does not skip security.',
+  },
+  {
+    q: 'Why might there be no Deals section?',
+    a: 'A deal is published only after someone has checked it on the source page and added it, with the source and the date it was checked. Until then this page has no Deals section. We do not fill that gap with an estimated offer.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: HOLIDAY_GUIDE_PUBLISHED,
+    dateModified: modified,
+    inLanguage: 'en',
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: SITE_NAME },
+    publisher: { '@type': 'Organization', name: SITE_NAME },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Airports', item: absUrl('', Astro.site) },
+      { '@type': 'ListItem', position: 2, name: 'Holiday Airport Survival Guide 2026', item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd} ogType="article">
+  <header class="ap-hero">
+    <svg class="ap-arc" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <g stroke="#ffffff" stroke-opacity=".12" stroke-width="2">{[0, 1, 2, 3, 4, 5, 6].map((i) => <path d={`M${300 + i * 46} 300v-54`} />)}<path d="M300 246H600" /></g>
+      <path d="M330 270 C 360 160, 440 90, 530 62" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <path transform="translate(516 40) scale(1.5) rotate(-12 12 12)" d="M21 12c0-.8-.7-1.5-1.5-1.5H15L10 3H8l2.5 7.5H6L4.5 8.5H3l1 3.5-1 3.5h1.5L6 13.5h4.5L8 21h2l5-7.5h4.5c.8 0 1.5-.7 1.5-1.5z" fill="#ffffff" fill-opacity=".8"/>
+    </svg>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={withBase('')}>Airports</a> <span aria-hidden="true">›</span> Holiday guide
+      </nav>
+      <div class="ap-top">
+        <span class="ap-code g-badge" aria-hidden="true"><small>2026</small><span><Icon name="ticket" size={34} /></span></span>
+        <h1>{title}</h1>
+      </div>
+      <ul class="ap-meta">
+        <li><Icon name="calendar" size={15} /> Published <time datetime={HOLIDAY_GUIDE_PUBLISHED}>{publishedPretty}</time></li>
+        <li><Icon name="check" size={15} /> Updated <time datetime={modified}>{modifiedPretty}</time></li>
+        <li><Icon name="pin" size={15} /> {airports.length} airports · rates copied from their pages</li>
+      </ul>
+      <p class="lede">{description}</p>
+    </div>
+  </header>
+  <div class="bay-strip" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <article class="holiday">
+      <div class="ticket">
+        <span class="t-ico" aria-hidden="true"><Icon name="check" size={26} /></span>
+        <div class="t-main">
+          <div class="t-lbl">Quick answer</div>
+          Use the table for the cheapest official parking option already published on each airport page. Book ahead on a peak day when you need the space held, then compare that quote with the drive-up rate before you pay. Lounge access is a day pass, a membership such as Priority Pass, or your airline, and it depends on the terminal. The timing notes are general guidance.
+        </div>
+      </div>
+
+      <nav class="region-nav holiday-jump" aria-label="On this page">
+        <a class="pill" href="#cheapest-parking">Parking rates</a>
+        <a class="pill" href="#booking-ahead">Booking ahead</a>
+        <a class="pill" href="#lounge-access">Lounges</a>
+        <a class="pill" href="#peak-day-timing">Timing</a>
+        {deals.length > 0 && <a class="pill" href="#deals">Deals</a>}
+        <a class="pill" href="#guides">Guides</a>
+        <a class="pill" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="prose">
+        <h2 id="cheapest-parking">Cheapest published parking</h2>
+        <p>
+          One row for every airport in the collection, sorted by city. The option and the rate are the cheapest official parking fields on that airport’s page, copied unchanged.
+          {' '}{withRate} of {rows.length} {rows.length === 1 ? 'page has' : 'pages have'} a structured rate.
+          Where a page has none, the cells are left blank. We do not estimate one.
+        </p>
+        <table>
+          <caption>
+            Cheapest official parking option and rate copied from each airport page. An empty cell means that page has no structured rate.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Airport</th>
+              <th scope="col">Cheapest published option</th>
+              <th scope="col">Published rate</th>
+              <th scope="col">Checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td>
+                  <a href={withBase(`airports/${row.id}/`)}>{row.iata} · {row.name}</a>
+                  <span class="holiday-sub small muted">{row.city}, {row.country}</span>
+                </td>
+                <td>{row.rate?.label}</td>
+                <td class="rate">{row.rate?.price}</td>
+                <td>{row.rate ? row.checked : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="small muted">
+          A “from” price is the lowest figure that airport page published, not a promise for a holiday week. Your charge depends on when you enter and exit. Open the airport page for the official source, the rest of the lots, and the 7-day arithmetic.
+        </p>
+
+        <h2 id="booking-ahead">Book parking ahead for peak days</h2>
+        <p>
+          Around public holidays the useful question is often whether a space will still be there, not only what it costs. Whether booking ahead is cheaper depends on the airport. The steps in this section are general guidance. The priced comparisons live on the guides and airport pages linked here, which cite their sources and check dates.
+        </p>
+        <ul>
+          <li>When an airport page’s cheapest official option is a pre-booked rate, the table shows that option in the airport’s own words.</li>
+          <li>
+            At some airports a reservation costs more than driving up, because you are paying to hold a space.
+            {' '}<a href={withBase('guides/is-prebooking-airport-parking-cheaper/')}>Is it cheaper to prebook airport parking?</a> compares official prices at the ten airports it covers and shows both cases.
+          </li>
+          <li>Some of the cheapest lots cannot be reserved. If the option in the table is a drive-up lot, read that airport page before you assume you can book it.</li>
+          <li>Compare the live quote for your dates with the drive-up rate on the airport page before you pay.</li>
+          <li>Book on the airport’s own site when it has one. Each airport page links the official source next to the rate.</li>
+          <li>If that lot is full, use another official option on the same page. This guide does not supply a price from anywhere else.</li>
+        </ul>
+        <p>
+          Dublin Airport names long-term car parks for holiday travel. The checked comparison of Holiday Blue and Express Red is on the
+          {' '}<a href={withBase('guides/dublin-airport-holiday-blue-vs-express-red/')}>Dublin guide</a> and the
+          {' '}<a href={withBase('airports/dub/')}>Dublin airport page</a>.
+        </p>
+
+        <h2 id="lounge-access">Lounge access</h2>
+        <p>
+          This section is generic and has no prices. A door charge or a membership fee we have not placed on an airport page stays off this hub. What you can buy, and in which terminal, is set by the operator.
+        </p>
+        <h3>Day passes and pay-per-visit</h3>
+        <p>
+          Some lounges sell a single visit at the door or online. The airport page is the place to see whether one is listed for your terminal.
+          {' '}<a href={withBase('guides/lounge-access-on-a-budget/')}>How to get lounge access on a budget</a> collects pay-per-visit options from operator pages, with the prices those pages published on the dates the guide was checked.
+        </p>
+        <h3>Priority Pass and other memberships</h3>
+        <p>
+          A membership such as Priority Pass includes whatever that programme lists for your airport and terminal on the day you go. The list is not the same everywhere.
+          {' '}<a href={withBase('guides/priority-pass-us-airports/')}>Our Priority Pass guide</a> records airports where lounges were listed and airports where none were, on the dates it was checked. Confirm your terminal on the programme’s own page before you rely on it.
+        </p>
+        <h3>Airline ticket, status, or a card lounge</h3>
+        <p>
+          Airline lounges usually admit passengers on a qualifying same-day ticket, or members with status. The rule is the airline’s. Where a bank-branded lounge exists, access is set by the issuer. We don’t recommend credit cards or other financial products.
+        </p>
+
+        <h2 id="peak-day-timing">Peak-day timing</h2>
+        <p class="guide-flag">General guidance</p>
+        <div class="callout">
+          <p>
+            These notes are general guidance for busy travel days. They are not a rule published by one airport, and they are not a substitute for the arrival time your airline gives you for that flight.
+          </p>
+        </div>
+        <ul>
+          <li>Leave earlier than you would for the same flight in a quiet month. The road, the parking entrance and security are all slower when many people travel.</li>
+          <li>Use the arrival time your airline publishes for that flight. If the airline gives a longer window for peak days or holidays, use that one.</li>
+          <li>Official garages fill. Before you leave, open your airport from the <a href="#cheapest-parking">table</a> and read the full lot list on that page, so you know which official option you will use if the first one is full.</li>
+          <li>A lounge is not a way through security. At most airports the lounge is after security, so having access does not shrink the time you need.</li>
+          <li>Check the flight on the morning you travel, and keep the parking confirmation where you can open it without a signal.</li>
+          <li>
+            For some trips the train is simpler than driving into a full airport. How it compares depends on how many people share the car.
+            {' '}<a href={withBase('guides/park-or-train-to-the-airport/')}>Park or take the train</a> uses the official parking rates and rail fares on our airport pages.
+          </li>
+        </ul>
+
+        {deals.length > 0 && (
+          <section aria-labelledby="deals">
+            <h2 id="deals">Deals</h2>
+            <p>
+              Only offers that were checked on the source linked here. If a source does not state a price, this list does not invent one.
+            </p>
+            <ul class="deal-list">
+              {deals.map((deal) => (
+                <li>
+                  <h3><a href={deal.url} rel="noopener" target="_blank">{deal.title}</a></h3>
+                  <p>{deal.description}</p>
+                  <p class="small muted">
+                    {deal.airportHref ? <a href={deal.airportHref}>{deal.airport.toUpperCase()}</a> : deal.airport.toUpperCase()}
+                    {' '}· Source: {deal.source}
+                    {' '}· Checked <time datetime={deal.checked}>{deal.checkedPretty}</time>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <h2 id="guides">Guides from the same sources</h2>
+        <p>
+          These guides are built from the airport pages. Figures in them were checked on the dates those guides list. The <a href={withBase('guides/')}>full guide index</a> has the rest, and <a href={withBase('about/')}>how we source prices</a> explains what we leave out.
+        </p>
+      </div>
+
+      {related.length > 0 && (
+        <section class="g-related" aria-label="Related guides">
+          <ul class="gcards">{related.map((g) => <GuideCard guide={g} />)}</ul>
+        </section>
+      )}
+
+      <section class="prose" aria-labelledby="faq">
+        <h2 id="faq">FAQ</h2>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <section class="prose sources" aria-labelledby="src-h">
+        <h2 id="src-h">Sources</h2>
+        <p>
+          This hub does not re-research rates. Every parking figure in the table is the cheapest official option on that airport’s page, which links to the operator’s tariff and shows when it was checked.
+          {' '}{withRate === rows.length ? 'Every airport page currently has one.' : 'Pages with no structured rate are left blank.'}
+          {' '}Lounge names, door prices and membership lists stay on those pages and on the guides above.
+        </p>
+        <ul class="small">
+          <li><a href={withBase('')}><Icon name="pin" size={14} /><span>All airport pages</span></a></li>
+          <li><a href={withBase('about/')}><Icon name="shield" size={14} /><span>How Lot &amp; Lounge sources prices</span></a></li>
+          <li><a href={withBase('guides/')}><Icon name="book" size={14} /><span>Parking, lounge and budget guides</span></a></li>
+        </ul>
+        <p class="g-disclose small">
+          <Icon name="shield" size={16} />
+          <span>
+            This page does not add affiliate links. Some other pages on this site do: if you book through a partner, the partner may pay us a commission at no extra cost to you. It never changes the official rates we publish.
+            {' '}<a href={withBase('affiliate-disclosure/')}>Affiliate disclosure</a>.
+          </span>
+        </p>
+      </section>
+    </article>
+    <ChecklistCta />
+  </div>
+</Base>
