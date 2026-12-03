@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$18 per 24 hours"
   sourceUrl: "https://www.oaklandairport.com/park/book-parking/"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

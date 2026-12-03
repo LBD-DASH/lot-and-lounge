@@ -1,0 +1,28 @@
+---
+import { getPartner, PARTNER_REL, umamiEventAttrs } from '../lib/partners';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+interface Props { iata: string; airportName: string }
+const { iata, airportName } = Astro.props;
+const parking = getPartner('parking-access', iata);
+---
+{parking.linkable && (
+  <aside class="partners" aria-label="Parking comparison">
+    <h2 id="parking-cta-h">Compare parking at {iata}</h2>
+    <p class="muted small">
+      Parking Access can show other lots at {airportName}. Check what's included (taxes, fees, shuttle frequency) before you book.
+      Affiliate link. <a href={withBase('affiliate-disclosure/')}>How we make money</a>.
+    </p>
+    <ul class="partner-list">
+      <li class="partner k-parking">
+        <span class="p-ico" aria-hidden="true"><Icon name="car" size={20} /></span>
+        <span>
+          <span class="p-kind">Parking</span><br />
+          <a href={parking.url} rel={PARTNER_REL} target="_blank" {...umamiEventAttrs(parking.key, { airport: iata })}>{parking.name}</a>
+          <span class="p-blurb">{parking.blurb}</span>
+        </span>
+        <span class="p-go" aria-hidden="true"><Icon name="link" size={18} /></span>
+      </li>
+    </ul>
+  </aside>
+)}

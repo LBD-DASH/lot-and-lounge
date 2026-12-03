@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
+import CarHire from '../../components/CarHire.astro';
 import { absUrl, withBase, SITE_NAME } from '../../lib/url';
 import { formatIsoDate, holidayLastMod, HOLIDAY_GUIDE_PUBLISHED, loadDeals, publishedParking } from '../../lib/holiday';
 
@@ -303,12 +304,20 @@ const jsonLd = [
         <p class="g-disclose small">
           <Icon name="shield" size={16} />
           <span>
-            This page does not add affiliate links. Some other pages on this site do: if you book through a partner, the partner may pay us a commission at no extra cost to you. It never changes the official rates we publish.
+            If you book through a partner link on this page, the partner may pay us a commission at no extra cost to you. It never changes the official rates we publish.
             {' '}<a href={withBase('affiliate-disclosure/')}>Affiliate disclosure</a>.
           </span>
         </p>
       </section>
     </article>
+    <CarHire
+      airport=""
+      airportName=""
+      city=""
+      page="holiday-airport-guide"
+      heading="Hiring a car for the trip?"
+      body="This guide compares official parking. If you are hiring a car instead, compare suppliers or book now and pay later. Check the fuel policy, insurance excess and deposit before you book."
+    />
     <ChecklistCta />
   </div>
 </Base>

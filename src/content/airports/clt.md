@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Long Term Lot 1 (online booking only) and Long Term Lot 2 (drive-up, card only)"
   price: "$14/day"
   sourceUrl: "https://www.cltairport.com/parking/parking-options/long-term-lot-2/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "CLT official parking options"
     url: "https://www.cltairport.com/parking/parking-options/"

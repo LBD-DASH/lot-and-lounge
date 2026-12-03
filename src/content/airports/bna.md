@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$24 per day"
   sourceUrl: "https://flynashville.com/park-at-bna"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

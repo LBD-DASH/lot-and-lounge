@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Holiday Blue long-term car park, no pre-booking (€140 for 7 days)"
   price: "€20/day"
   sourceUrl: "https://www.dublinairport.com/car-parks/car-park-booking-faqs"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Dublin Airport: car park FAQs (drive-up rates)"
     url: "https://www.dublinairport.com/car-parks/car-park-booking-faqs"

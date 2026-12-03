@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Curbside Valet (only daily rate published in fetched source)"
   price: "$37/day"
   sourceUrl: "https://www.clevelandairport.com/parking-transportation/curbside-valet"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "CLE Parking & Transportation"
     url: "https://www.clevelandairport.com/parking-transportation"

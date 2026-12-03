@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$19 per day"
   sourceUrl: "https://www.flysanjose.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

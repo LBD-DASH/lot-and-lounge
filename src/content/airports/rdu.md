@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$14.50/day"
   sourceUrl: "https://www.rdu.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$12/day, tax not included"
   sourceUrl: "https://flypittsburgh.com/pittsburgh-international-airport/parking/"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

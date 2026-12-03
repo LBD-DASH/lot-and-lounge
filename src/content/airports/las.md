@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy lot and Remote lot (daily maximum)"
   price: "$14/day"
   sourceUrl: "https://www.harryreidairport.com/parking/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Harry Reid official parking page"
     url: "https://www.harryreidairport.com/parking/"

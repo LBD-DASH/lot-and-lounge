@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for every outbound partner link. `url` is the plain official site (the fallback, always kept). When a program approves us, paste the tracked link the network issues into `affiliateUrl` (that is the ONLY field to change); the site then uses it automatically, marks the link as an affiliate link, and the disclosure page updates. Leave `affiliateUrl` empty until approved. Never invent tracking IDs. All partner links render with rel=\"sponsored nofollow noopener\".",
+  "_note": "Single source of truth for every outbound partner link. `url` is the plain official site (the fallback, always kept). When a program approves us, paste the tracked link the network issues into `affiliateUrl` (that is the ONLY field to change); the site then uses it automatically, marks the link as an affiliate link, and the disclosure page updates. Leave `affiliateUrl` empty until approved. Never invent tracking IDs. All partner links render with rel=\"sponsored nofollow noopener\". Parking Access must keep the short form https://parkingaccess.com/go/{iata}?rfid=RwH5iC6zim. The site replaces {iata} with the lowercase airport code. Do not switch it to /airports/{slug}?rfid= because that redirect drops the tracking parameter.",
   "airport-parking-reservations": {
     "name": "Airport Parking Reservations",
     "kind": "parking",
@@ -43,5 +43,19 @@
     "blurb": "Compare car hire from major suppliers in one search.",
     "url": "https://www.discovercars.com/",
     "affiliateUrl": "https://www.discovercars.com/?a_aid=lotandlounge"
+  },
+  "parking-access": {
+    "name": "Parking Access",
+    "kind": "parking",
+    "blurb": "Compare and pre-book airport parking.",
+    "url": "https://parkingaccess.com/",
+    "affiliateUrl": "https://parkingaccess.com/go/{iata}?rfid=RwH5iC6zim"
+  },
+  "carla-car-rental": {
+    "name": "Carla Car Rental",
+    "kind": "carhire",
+    "blurb": "Book now, pay later.",
+    "url": "https://rentcarla.com/",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101932704-17075184"
   }
 }

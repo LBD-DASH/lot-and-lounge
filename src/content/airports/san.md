@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$40 per 24 hours"
   sourceUrl: "https://www.san.org/before-you-go-travel-tips/parking-information/"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

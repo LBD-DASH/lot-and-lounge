@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Remote North and South lots (TollTag; $16 by card)"
   price: "$14/day"
   sourceUrl: "https://www.dfwairport.com/park/remote/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "DFW official Remote parking rates"
     url: "https://www.dfwairport.com/park/remote/"

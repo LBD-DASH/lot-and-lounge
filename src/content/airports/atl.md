@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "ATL Select (uncovered) or Park-Ride"
   price: "$15/day"
   sourceUrl: "https://www.atl.com/parking/"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "ATL official parking rates (atl.com/parking)"
     url: "https://www.atl.com/parking/"

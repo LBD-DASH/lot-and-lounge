@@ -4,6 +4,7 @@ description: "Priority Pass lists no lounges at Denver or Newark, but eight at J
 keyword: "is Priority Pass worth it at US airports"
 topic: Lounges
 airports: [den, ewr, lax, clt, sea, las, ord, atl, dfw, mco, mia, sfo, jfk]
+partners: [discover-cars]
 answer: "It depends entirely on your airport and terminal. On our November 2026 checks Priority Pass listed no lounges at Denver or Newark and only one, with an extra fee, at LAX, while JFK had eight and SFO six. Check the Priority Pass page for the airports and terminals you actually use before you pay for it."
 lastUpdated: 2026-11-22
 lastChecked: "19 to 22 Nov 2026"

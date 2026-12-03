@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Green Lot (free 24/7 shuttle to both terminals)"
   price: "$20/day"
   sourceUrl: "https://www.metroairport.com/parking/long-term-parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "DTW: Long Term Parking"
     url: "https://www.metroairport.com/parking/long-term-parking"

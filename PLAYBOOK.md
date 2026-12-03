@@ -32,7 +32,7 @@ Collect these and save the URLs. You'll cite every one in `sources`.
 4. **Lounge hours:** include only if the operator's own page lists them clearly. When in doubt, omit them and tell readers to check the operator.
 5. **Total-cost tables are our arithmetic.** Say so, and show the formula (e.g. "7 × $20"). Use the published 24-hour maximum.
 6. **No credit-card recommendations.** You may state factual access rules ("eligible Amex card members"), but never suggest getting a card.
-7. **Partner links only via `src/data/partners.json`** (list keys in `partners:`; each partner has a plain `url` and an empty `affiliateUrl` that is filled in only after a program approves us). Never paste partner or affiliate URLs into Markdown. Never invent affiliate IDs. Links to airports, transit agencies and lounge operators are sources, not partners, and are fine inline.
+7. **Partner links only via `src/data/partners.json`** (list keys in `partners:`; each partner has a plain `url` and an empty `affiliateUrl` that is filled in only after a program approves us). Never paste partner or affiliate URLs into Markdown. Never invent affiliate IDs. Parking Access stays as `https://parkingaccess.com/go/{iata}?rfid=...` in that file. Do not replace it with `/airports/{slug}?rfid=`, which drops the tracking parameter. Add `parking-access` only after `https://parkingaccess.com/go/{iata}` resolves to that airport. Links to airports, transit agencies and lounge operators are sources, not partners, and are fine inline.
 8. Use dates in the form "19 Nov 2026". Use local currency with its symbol (`$`, `R`, `£`, `€`, `AED`).
 
 ## 3. Create the file
@@ -53,7 +53,7 @@ Path: `src/content/airports/<iata-lowercase>.md` (the filename becomes the URL: 
 | `currency` | ISO code, e.g. `USD`, `ZAR` |
 | `summary` | 2–3 sentences: cheapest official option vs the terminal garage, plus the one thing people get wrong |
 | `cheapestOfficial` | `{ label, price, sourceUrl }` (shown as the callout and on the home page) |
-| `partners` | Keys from `partners.json`. For US/Canada airports: `[airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]`. Elsewhere: lounge partners only, unless a parking partner covers that country. |
+| `partners` | Keys from `partners.json`. Include `parking-access` when `https://parkingaccess.com/go/{iata}` resolves to that airport. US/Canada airports also use `[airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]`. Elsewhere: lounge partners, plus `parking-access` when that test passes. |
 | `sources` | At least 2 `{ label, url }`. Every URL you used. |
 | `faq` | At least 3 `{ q, a }`, ideally 5. Real search questions (cheapest parking, a week's cost, lot X price, transit fare, Priority Pass lounges). Answers must repeat only facts in the body. These become FAQPage JSON-LD. |
 

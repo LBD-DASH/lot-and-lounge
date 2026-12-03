@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "LAX Budget Parking (drive-up maximum)"
   price: "$20/day"
   sourceUrl: "https://www.flylax.com/parking-at-lax"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "LAX official parking rates (flylax.com)"
     url: "https://www.flylax.com/parking-at-lax"

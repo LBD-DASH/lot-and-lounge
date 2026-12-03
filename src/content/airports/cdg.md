@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy car parks PR ECO / PX ECO, no booking (first day; €195 for 7 days)"
   price: "€50 first day"
   sourceUrl: "https://www.extime.com/fr/paris/parking/aeroport-cdg/tarifs"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Paris Aéroport / Extime: CDG parking tariffs without booking (French)"
     url: "https://www.extime.com/fr/paris/parking/aeroport-cdg/tarifs"

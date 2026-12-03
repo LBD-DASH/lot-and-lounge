@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Hub & Spoke Car Park (open-air, between Terminal 2 and JetQuay)"
   price: "S$0.60/15 min"
   sourceUrl: "https://www.changiairport.com/en/at-changi/facilities-and-services-directory/airport-parking.html"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Changi Airport: airport parking locations and rates"
     url: "https://www.changiairport.com/en/at-changi/facilities-and-services-directory/airport-parking.html"

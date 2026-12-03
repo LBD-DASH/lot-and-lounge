@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Economy Lot (drive-up, shuttle every 10 minutes)"
   price: "$25/day"
   sourceUrl: "https://www.flyreagan.com/parking-transportation/parking-information/economy-parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "DCA: Parking Information"
     url: "https://www.flyreagan.com/parking-transportation/parking-information"

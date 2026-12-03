@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "P1–P5 car parks, from day 4 (first 3 days capped at ¥2,800 per 24h)"
   price: "¥2,000 per 24h"
   sourceUrl: "https://www.tokyo-haneda.com/en/access/parking/index.html"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Haneda Airport: parking (lots, fees, crowded periods)"
     url: "https://www.tokyo-haneda.com/en/access/parking/index.html"

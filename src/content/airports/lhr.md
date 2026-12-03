@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Park & Ride, drive-up (first day; then £40 per 24 hours)"
   price: "£50 first day"
   sourceUrl: "https://www.heathrow.com/transport-and-directions/heathrow-parking/heathrow-park-and-ride"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Heathrow: Terminal Parking (formerly Short Stay) prices"
     url: "https://www.heathrow.com/transport-and-directions/heathrow-parking/heathrow-terminal-parking"

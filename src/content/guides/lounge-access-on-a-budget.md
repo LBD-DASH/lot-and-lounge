@@ -4,6 +4,7 @@ description: "No status, no premium ticket? Real pay-per-visit lounge prices fro
 keyword: "how to get lounge access on a budget"
 topic: Budget travel
 airports: [hnd, cph, dub, sin, ewr, las, sea, atl, ord, mia]
+partners: [discover-cars]
 answer: "Pay per visit instead of buying a membership. Many airports have lounges that sell entry at the door or online, from ¥1,320 at Haneda's domestic lounges and DKK 229 at Copenhagen's Carlsberg Aviator Lounge to €35 online at Dublin's Phoenix Lounge and S$55 for 3 hours at Changi. Book online where it is cheaper, and check your terminal first."
 lastUpdated: 2026-11-22
 lastChecked: "19 to 22 Nov 2026"

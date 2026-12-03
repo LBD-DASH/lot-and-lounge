@@ -15,7 +15,7 @@ npm run build    # outputs dist/
 ## Structure
 
 - `src/content/airports/<iata>.md`: one Markdown file per airport (frontmatter schema in `src/content.config.ts`)
-- `src/data/partners.json`: the **only** place outbound partner URLs live (plain official URLs until an affiliate program is approved)
+- `src/data/partners.json`: the **only** place outbound partner URLs live. A filled `affiliateUrl` is the tracked link. Parking Access keeps `{iata}` in `https://parkingaccess.com/go/{iata}?rfid=...` (never `/airports/{slug}?rfid=`, which drops tracking).
 - `src/pages/`: home, airport template (`airports/[slug].astro`), about, privacy, affiliate disclosure, `sitemap.xml`, `robots.txt`
 - `.github/workflows/deploy.yml`: builds and deploys to GitHub Pages on every push to `main`
 

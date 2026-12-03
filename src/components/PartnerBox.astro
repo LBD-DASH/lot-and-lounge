@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import FeaturedApp from './FeaturedApp.astro';
 interface Props { keys: string[]; airport: string }
 const { keys, airport } = Astro.props;
-const list = keys.map(getPartner).filter((p) => p.kind !== 'app');
+const list = keys.map((key) => getPartner(key, airport)).filter((p) => p.kind !== 'app' && p.linkable);
 const anyAffiliate = list.some((p) => p.affiliate);
 ---
 {(

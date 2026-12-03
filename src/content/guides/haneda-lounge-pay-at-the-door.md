@@ -4,6 +4,7 @@ description: "Haneda's card lounges sell entry at the door: ¥1,320 domestic, ¥
 keyword: "Haneda airport lounge pay at the door"
 topic: Lounges
 airports: [hnd]
+partners: [parking-access]
 answer: "Yes. Haneda's card lounges sell entry at the door, tax included: ¥1,320 per adult at the domestic POWER LOUNGE, FOREST LOUNGE and Lounge Us; ¥1,500 at SKY LOUNGE; and ¥4,400 at TIAT LOUNGE and POWER LOUNGE PREMIUM. Children 0 to 3 get in free. Haneda notes that most cards issued overseas don't give free entry, so visitors should expect to pay."
 lastUpdated: 2026-11-22
 lastChecked: "20 Nov 2026"

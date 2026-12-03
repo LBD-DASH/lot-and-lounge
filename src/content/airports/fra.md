@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Holiday Parking, online booking (7 days; subject to availability)"
   price: "from €64/week"
   sourceUrl: "https://www.frankfurt-airport.com/content/dam/fraport-travel/airport/dokumente/anreise-und-parken/Parken/en/parking_prices-frankfurt-airport.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/parking_prices-frankfurt-airport.pdf"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Fraport: parking prices (PDF, valid from 1 July 2026)"
     url: "https://www.frankfurt-airport.com/content/dam/fraport-travel/airport/dokumente/anreise-und-parken/Parken/en/parking_prices-frankfurt-airport.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/parking_prices-frankfurt-airport.pdf"

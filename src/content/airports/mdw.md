@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$15 per 24 hours"
   sourceUrl: "https://www.flychicago.com/midway/tofrom/parking/Pages/economy.aspx"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass

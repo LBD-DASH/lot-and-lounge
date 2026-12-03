@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "P6 Economy Parking (free shuttle to Terminals A, B and C)"
   price: "$35/day"
   sourceUrl: "https://www.newarkairport.com/transportation/airport-parking"
-partners: [airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
+partners: [parking-access, airport-parking-reservations, parksleepfly, priority-pass, lounge-pass]
 sources:
   - label: "Newark Airport (Port Authority): Parking"
     url: "https://www.newarkairport.com/transportation/airport-parking"

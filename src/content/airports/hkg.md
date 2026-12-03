@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Car Park 3 or 4 long-term: first 3 days, then HK$256 a day"
   price: "HK$470 for 3 days"
   sourceUrl: "https://www.hongkongairport.com/en/transport/parking/parking-charges.page"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Hong Kong International Airport: parking charges"
     url: "https://www.hongkongairport.com/en/transport/parking/parking-charges.page"

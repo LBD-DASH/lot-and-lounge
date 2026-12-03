@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import FeaturedApp from '../components/FeaturedApp.astro';
 import HeroScene from '../components/HeroScene.astro';
 import GuideCard from '../components/GuideCard.astro';
+import CarHire from '../components/CarHire.astro';
 import { sortGuides } from '../lib/guides';
 import { withBase, absUrl, SITE_NAME } from '../lib/url';
 import { groupByRegion } from '../lib/regions';
@@ -212,6 +213,17 @@ const latestPretty = latest.toLocaleDateString('en-GB', { day: 'numeric', month:
   )}
 
   <FeaturedApp variant="band" />
+
+  <div class="wrap">
+    <CarHire
+      airport=""
+      airportName=""
+      city=""
+      page="home"
+      heading="Hiring a car for the trip?"
+      body="Compare car hire from major suppliers, or book now and pay later. Check the fuel policy, insurance excess and deposit before you book."
+    />
+  </div>
 
   <section class="section" aria-labelledby="how-h">
     <div class="wrap">

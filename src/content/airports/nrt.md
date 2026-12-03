@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "P-3 or P-5 car park (¥1,000 per 24h from day 6)"
   price: "¥1,570 per 24h"
   sourceUrl: "https://www.narita-airport.jp/en/access/parking/fee-simulation/"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Narita Airport: parking charges"
     url: "https://www.narita-airport.jp/en/access/parking/fee-simulation/"

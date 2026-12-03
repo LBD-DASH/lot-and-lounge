@@ -13,7 +13,7 @@ cheapestOfficial:
   label: "Terminal 1 car parks P1 and P2, daily maximum for a car"
   price: "NT$490/day"
   sourceUrl: "https://www.taoyuan-airport.com/parking?lang=en"
-partners: [priority-pass, lounge-pass]
+partners: [parking-access, priority-pass, lounge-pass]
 sources:
   - label: "Taoyuan International Airport: parking"
     url: "https://www.taoyuan-airport.com/parking?lang=en"
