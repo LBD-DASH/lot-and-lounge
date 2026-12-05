@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$9/day"
   sourceUrl: "https://www.ind.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass
@@ -42,6 +43,22 @@ faq:
     a: "8 feet 2 inches. IND says taller vehicles should use the outdoor Economy Lot or Park & Walk lot."
   - q: "Does IND have a lounge?"
     a: "The airport lists a Delta Sky Club just past the security checkpoint on Concourse A, for Delta Sky Club members and their guests. Priority Pass lists The Tap in Concourse B as a restaurant voucher, not a lounge."
+
+parkingRates:
+  sourceUrl: https://www.ind.com/parking
+  sourceLabel: IND parking
+  note: Walk-up daily rates. The page does not say whether tax is included. IND does not take
+    reservations. Hourly parking is $2 per half hour with no daily maximum in the table, so it is
+    not priced.
+  options:
+    - name: Economy Parking
+      perDay: 9
+    - name: Park & Walk
+      perDay: 14
+    - name: Terminal Garage (daily)
+      perDay: 23
+    - name: Valet
+      perDay: 32
 ---
 
 ## Official IND parking rates

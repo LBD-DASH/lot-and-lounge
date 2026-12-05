@@ -14,6 +14,7 @@ cheapestOfficial:
   price: "$14.50/day"
   sourceUrl: "https://www.rdu.com/parking"
 partners:
+  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass
@@ -40,6 +41,22 @@ faq:
     a: "Book online at least 24 hours before your trip. RDU says this guarantees entry into the lot of your choice."
   - q: "Which airline clubs are at RDU?"
     a: "RDU lists three, all in Terminal 2: the American Admirals Club and Delta Sky Club across from Gate C3, and the United Club across from Gates D1 and D3. Access depends on each airline's rules."
+
+parkingRates:
+  sourceUrl: https://www.rdu.com/parking
+  sourceLabel: RDU parking information
+  note: The page does not say whether tax is included. The day you enter is also listed by the hour
+    for up to 3 hours. The week total on this page uses the full daily rate for every day, and this
+    tool does the same.
+  options:
+    - name: ParkRDU Economy
+      perDay: 14.5
+    - name: ParkRDU Express
+      perDay: 18.5
+    - name: ParkRDU Central
+      perDay: 23
+    - name: ParkRDU Premier
+      perDay: 34.5
 ---
 
 ## Official RDU parking rates
