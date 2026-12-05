@@ -14,7 +14,6 @@ cheapestOfficial:
   price: "$12/day, tax not included"
   sourceUrl: "https://flypittsburgh.com/pittsburgh-international-airport/parking/"
 partners:
-  - parking-access
   - airport-parking-reservations
   - parksleepfly
   - priority-pass
@@ -39,25 +38,6 @@ faq:
     a: "The Pittsburgh Regional Transit 28X Airport Flyer serves the airport, Downtown Pittsburgh and Oakland. The cash fare is $2.75."
   - q: "What lounges are available at Pittsburgh International Airport?"
     a: "The Club is in Concourse C, across from Gate C1, and is open daily 04:30 to 20:00 per its operator. Priority Pass also lists Gameway in Concourse A, a gaming experience rather than a traditional lounge."
-
-parkingRates:
-  sourceUrl: https://flypittsburgh.com/pittsburgh-international-airport/parking/
-  sourceLabel: Fly Pittsburgh parking
-  note: Posted rates exclude 11.5% tax. Reserved figures are the airport's "as low as" rates for a
-    booking at least 7 days ahead, not a quote for your dates.
-  options:
-    - name: Shuttle Lot
-      perDay: 12
-      prebookFromPerDay: 8
-    - name: Terminal Lot
-      perDay: 28
-      prebookFromPerDay: 18
-    - name: Terminal Garage
-      perDay: 38
-      prebookFromPerDay: 28
-    - name: PIT Executive
-      prebookFromPerDay: 35
-      note: Reservation only. No drive-up rate is published.
 ---
 
 ## Official PIT parking rates
