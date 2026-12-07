@@ -2,6 +2,8 @@
 
 This is the exact routine for adding **one new airport page per night**. Follow it top to bottom. If a step can't be completed honestly, ship a smaller page or skip the airport. **Never guess.**
 
+**Before step 0, read [ORDERS.md](./ORDERS.md) and finish any open order first.**
+
 ---
 
 ## 0. Pick the airport
